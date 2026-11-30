@@ -1,69 +1,42 @@
-<div align="center">
+## Hi, I'm Prince Kumar
 
-# Hi, I'm Prince Kumar 👋
+Computer Science undergraduate at **BITS Pilani**. I build AI systems end to end, from the LLM agent to the API and the cluster it runs on, and I care a lot about one question: *how do we know an AI system is actually reliable, and not just lucky?*
 
-### Software Developer · Backend & DevOps · AI-powered applications
-
-I build practical software—from full-stack products and AI agents to cloud-native systems and delivery pipelines.
-
-[![Profile views](https://komarev.com/ghpvc/?username=princeizhere&label=Profile%20views&color=2563eb&style=flat)](https://github.com/princeizhere)
-
-</div>
+- Finalist, **Meta PyTorch OpenEnv Hackathon** (top 800 of 31,000+ teams)
+- Built **[Galla](https://getgalla.in)**, a voice-first billing app for wholesale traders, live in production
+- Contributing to open source: **Feast**, **JdeRobot**, **React Native**, **Qdrant**
+- Interested in: LLM agent evaluation · trustworthy ML · systems for serving large models
 
 ---
 
-## About me
+### Featured work
 
-- 🛠️ I enjoy taking projects from idea to working, deployable software.
-- ☁️ Interested in backend engineering, DevOps, cloud infrastructure, and system design.
-- 🤖 Exploring AI applications, retrieval-augmented generation, and browser automation.
-- 📍 Based in India
-
-## Featured projects
-
-| Project | What it does | Highlights |
+| Project | What it is | Stack |
 | --- | --- | --- |
-| [HelpDesk](https://github.com/princeizhere/Helpdesk) | Customer-support ticketing app backed by a complete cloud-native delivery setup. | FastAPI · React · PostgreSQL · Docker · Kubernetes · Terraform · GitHub Actions |
-| [Website Automation Agent](https://github.com/princeizhere/Website_Automation_Agent) | A CLI agent that uses an LLM and Playwright to understand and interact with web pages. | TypeScript · Playwright · tool calling · Groq/Gemini |
-| [NotebookRAG](https://github.com/princeizhere/NoteBookLM_RAG) | A document assistant that retrieves relevant source material and answers with citations. | Next.js · OpenAI · Qdrant · PDF parsing |
-| [TraLa](https://github.com/princeizhere/TraLa) | A mobile-first attendance and wage tracking app for field teams. | Next.js · TypeScript · Supabase · PostgreSQL · PWA |
+| **[Email Triage Eval Env](https://github.com/princeizhere/-openenv_v2)** · [live](https://princekumar9099-email-triage-env-v2.hf.space) | Stateful benchmark for LLM agents: 4 difficulty tiers, SLA deadlines with compounding consequences, prompt-injection traps and confidence calibration (Brier score), evaluated over multiple seeds. Hackathon finalist. | Python · OpenEnv · Docker · HF Spaces |
+| **[Galla](https://github.com/princeizhere/galla)** · [getgalla.in](https://getgalla.in) | Speak an order in Hindi, English or Hinglish and get a finished bill. Also runs stock, orders, dues and reports for wholesale traders. | Spring Boot · TypeScript · PostgreSQL · AWS · Sarvam / OpenAI |
+| **[Website Automation Agent](https://github.com/princeizhere/Website_Automation_Agent)** | Browser agent with a perceive → decide → act → observe loop. No hard-coded selectors, swappable LLM backends, full trace of every run. | TypeScript · Playwright · Gemini / Groq |
+| **[NotebookRAG](https://github.com/princeizhere/NoteBookLM_RAG)** | Ask questions about your PDFs. Every answer links to the exact source passage it came from. | Next.js · OpenAI · Qdrant |
+| **[HelpDesk](https://github.com/princeizhere/Helpdesk)** | Support-ticketing app shipped through a full DevSecOps pipeline to AWS EKS. | FastAPI · React · Terraform · Helm · Argo CD · Prometheus |
 
-## Tech I work with
+### Open source
 
-<p>
-  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
-  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-  <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-  <img src="https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
-  <img src="https://img.shields.io/badge/Kubernetes-326CE5?style=for-the-badge&logo=kubernetes&logoColor=white" alt="Kubernetes" />
-  <img src="https://img.shields.io/badge/Terraform-844FBA?style=for-the-badge&logo=terraform&logoColor=white" alt="Terraform" />
-  <img src="https://img.shields.io/badge/AWS-232F3E?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS" />
-  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions" />
-</p>
+| Project | Contribution | Status |
+| --- | --- | --- |
+| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7247) | Security updates for the Go feature server image (fixes reported CVEs) | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/pull/4143) | Fix missing exercise card image for Machine Vision | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [react/react-native](https://github.com/react/react-native/pull/60247) | Stable cell ref callbacks in VirtualizedList | ![approved](https://img.shields.io/badge/-approved-2da44e?style=flat-square) |
+| [qdrant/qdrant-client](https://github.com/qdrant/qdrant-client/pull/1709) | Local mode now matches the server for `facet` and `order_by` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 
-## GitHub
+### Toolbox
 
-<div align="center">
+- **Languages:** Python · TypeScript · Java · SQL · Go (learning)
+- **AI:** LLM APIs · function calling and agent loops · RAG · embeddings · agent evaluation · Qdrant · ChromaDB
+- **Backend:** FastAPI · Node.js · Spring Boot · PostgreSQL · Redis
+- **Infra:** Docker · Kubernetes · AWS (EKS) · Terraform · Helm · Argo CD · GitHub Actions · Prometheus · Grafana
 
-<img height="165" src="https://github-readme-stats.vercel.app/api?username=princeizhere&show_icons=true&hide_border=true&theme=tokyonight&rank_icon=github" alt="Prince's GitHub stats" />
-<img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=princeizhere&layout=compact&hide_border=true&theme=tokyonight" alt="Most-used languages" />
+### Get in touch
 
-</div>
+[Email](mailto:princekumar05.work@gmail.com) · [LinkedIn](https://www.linkedin.com/in/princeizhere/)
 
-## Let's connect
-
-- 💼 [LinkedIn](https://linkedin.com/in/prince-kumar-05pk)
-- 📧 [Email](mailto:princekumar05.work@gmail.com)
-- 🧑‍💻 [Explore my repositories](https://github.com/princeizhere?tab=repositories)
-
----
-
-<div align="center">
-
-*Building useful things, learning continuously, and shipping better software.*
-
-</div>
+Open to research internships and collaborations on AI evaluation and ML systems.
