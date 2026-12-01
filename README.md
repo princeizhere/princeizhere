@@ -1,21 +1,20 @@
-## Hi, I'm Prince Kumar
-
-Computer Science undergraduate at **BITS Pilani**. I build AI systems end to end, from the LLM agent to the API and the cluster it runs on, and I care a lot about one question: *how do we know an AI system is actually reliable, and not just lucky?*
-
-- Finalist, **Meta PyTorch OpenEnv Hackathon** (top 800 of 31,000+ teams)
-- Contributing to open source: **Feast**, **JdeRobot**, **React Native**, **Qdrant**
-- Interested in: LLM agent evaluation · trustworthy ML · systems for serving large models
-
----
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
+</p>
 
 ### Featured work
 
-| Project | What it is | Stack |
-| --- | --- | --- |
-| **[Email Triage Eval Env](https://github.com/princeizhere/-openenv_v2)** · [live](https://princekumar9099-email-triage-env-v2.hf.space) | Stateful benchmark for LLM agents: 4 difficulty tiers, SLA deadlines with compounding consequences, prompt-injection traps and confidence calibration (Brier score), evaluated over multiple seeds. Hackathon finalist. | Python · OpenEnv · Docker · HF Spaces |
-| **[Website Automation Agent](https://github.com/princeizhere/Website_Automation_Agent)** | Browser agent with a perceive → decide → act → observe loop. No hard-coded selectors, swappable LLM backends, full trace of every run. | TypeScript · Playwright · Gemini / Groq |
-| **[NotebookRAG](https://github.com/princeizhere/NoteBookLM_RAG)** | Ask questions about your PDFs. Every answer links to the exact source passage it came from. | Next.js · OpenAI · Qdrant |
-| **[HelpDesk](https://github.com/princeizhere/Helpdesk)** | Support-ticketing app shipped through a full DevSecOps pipeline to AWS EKS. | FastAPI · React · Terraform · Helm · Argo CD · Prometheus |
+<p align="center">
+  <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg"><img src="assets/card-openenv-light.svg" alt="Email Triage Eval Env" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg"><img src="assets/card-agent-light.svg" alt="Website Automation Agent" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg"><img src="assets/card-rag-light.svg" alt="NotebookRAG" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg"><img src="assets/card-helpdesk-light.svg" alt="HelpDesk" width="49%"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://princekumar9099-email-triage-env-v2.hf.space"><img src="https://img.shields.io/badge/Try_the_benchmark-Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Try the benchmark"></a>
+  <a href="https://note-book-llm-rag-tau.vercel.app"><img src="https://img.shields.io/badge/Try_NotebookRAG-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Try NotebookRAG"></a>
+</p>
 
 ### Open source
 
@@ -28,13 +27,18 @@ Computer Science undergraduate at **BITS Pilani**. I build AI systems end to end
 
 ### Toolbox
 
-- **Languages:** Python · TypeScript · Java · SQL · Go (learning)
-- **AI:** LLM APIs · function calling and agent loops · RAG · embeddings · agent evaluation · Qdrant · ChromaDB
-- **Backend:** FastAPI · Node.js · Spring Boot · PostgreSQL · Redis
-- **Infra:** Docker · Kubernetes · AWS (EKS) · Terraform · Helm · Argo CD · GitHub Actions · Prometheus · Grafana
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=py,ts,java,go,fastapi,nodejs,spring,nextjs,react&perline=9" alt="Languages and frameworks"><br>
+  <img src="https://skillicons.dev/icons?i=postgres,redis,docker,kubernetes,aws,terraform,githubactions,prometheus,grafana&perline=9" alt="Data and infrastructure">
+</p>
+
+<p align="center"><sub>Also: LLM APIs · function calling and agent loops · RAG · embeddings · agent evaluation · Qdrant · ChromaDB</sub></p>
 
 ### Get in touch
 
-[Email](mailto:princekumar05.work@gmail.com) · [LinkedIn](https://www.linkedin.com/in/princeizhere/)
+<p align="center">
+  <a href="mailto:princekumar05.work@gmail.com"><img src="https://img.shields.io/badge/Email-princekumar05.work-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://www.linkedin.com/in/princeizhere/"><img src="https://img.shields.io/badge/LinkedIn-princeizhere-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+</p>
 
-Open to research internships and collaborations on AI evaluation and ML systems.
+<p align="center"><sub>Open to research internships and collaborations on AI evaluation and ML systems.</sub></p>
