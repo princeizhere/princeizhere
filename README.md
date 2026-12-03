@@ -20,10 +20,11 @@
 
 | Project | Contribution | Status |
 | --- | --- | --- |
+| [react/react-native](https://github.com/react/react-native/pull/60247) | Stable cell ref callbacks in VirtualizedList | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
 | [feast-dev/feast](https://github.com/feast-dev/feast/pull/7247) | Security updates for the Go feature server image (fixes reported CVEs) | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
 | [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/pull/4143) | Fix missing exercise card image for Machine Vision | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [react/react-native](https://github.com/react/react-native/pull/60247) | Stable cell ref callbacks in VirtualizedList | ![approved](https://img.shields.io/badge/-approved-2da44e?style=flat-square) |
-| [qdrant/qdrant-client](https://github.com/qdrant/qdrant-client/pull/1709) | Local mode now matches the server for `facet` and `order_by` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
+| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7277) | Postgres online store no longer lets an older write overwrite a newer value | ![approved](https://img.shields.io/badge/-approved-2da44e?style=flat-square) |
+| [redis/go-redis](https://github.com/redis/go-redis/pull/4465) | Test suite now honors `REDIS_PORT` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 
 ### Toolbox
 
