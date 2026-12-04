@@ -18,22 +18,23 @@
 
 ### Open source
 
-| Project | Contribution | Status |
-| --- | --- | --- |
-| [react/react-native](https://github.com/react/react-native/pull/60247) | Stable cell ref callbacks in VirtualizedList | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7247) | Security updates for the Go feature server image (fixes reported CVEs) | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7277) | Postgres online store no longer lets an older write overwrite a newer value | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7284) | Same stale-write fix for the MySQL online store | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [redis/go-redis](https://github.com/redis/go-redis/pull/4465) | Test suite now honors `REDIS_PORT` | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [redis/go-redis](https://github.com/redis/go-redis/pull/4480) | Fix the default Redis port in the testing docs | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/pull/4143) | Fix missing exercise card image for Machine Vision | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [apache/airflow](https://github.com/apache/airflow/pull/78072) | Copy `executor_config` per task when inherited from `default_args` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
-| [redis/go-redis](https://github.com/redis/go-redis/pull/4491) | `HGetDel`/`HGetEX` variants that keep missing fields as nil | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
-| [react/react-native](https://github.com/react/react-native/pull/60506) | FlatList with `numColumns` no longer reports visible items as hidden in `onViewableItemsChanged` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
-| [react/react](https://github.com/react/react/pull/38366) | Prevent scheduler work reentrancy | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
-| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/issues/4161) | Reported: pressing play after pause restarts the user code instead of resuming it | ![issue open](https://img.shields.io/badge/-issue%20open-1f883d?style=flat-square) |
-| [JdeRobot/PerceptionMetrics](https://github.com/JdeRobot/PerceptionMetrics/issues/696) | Reported: detection evaluation counts classes missing from the ontology as class 0 | ![issue open](https://img.shields.io/badge/-issue%20open-1f883d?style=flat-square) |
-| [JdeRobot/RoboticsApplicationManager](https://github.com/JdeRobot/RoboticsApplicationManager/issues/310) | Reported: robot keeps moving after the user code crashes | ![issue closed](https://img.shields.io/badge/-issue%20resolved-8250df?style=flat-square) |
+<p align="center">
+  <img src="https://img.shields.io/badge/merged_PRs-7-8250df?style=flat-square" alt="7 merged PRs">
+  <img src="https://img.shields.io/badge/in_review-4-6e7781?style=flat-square" alt="4 in review">
+  <img src="https://img.shields.io/badge/projects-6-1f883d?style=flat-square" alt="6 projects">
+</p>
+
+<table>
+  <tr><th align="left">Project</th><th align="left">Area</th><th>Merged</th><th>In review</th></tr>
+  <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React Native</b></td><td>VirtualizedList ref callbacks · FlatList viewability</td><td align="center"><a href="https://github.com/react/react-native/pull/60247">#60247</a></td><td align="center"><a href="https://github.com/react/react-native/pull/60506">#60506</a></td></tr>
+  <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React</b></td><td>Scheduler reentrancy</td><td align="center">–</td><td align="center"><a href="https://github.com/react/react/pull/38366">#38366</a></td></tr>
+  <tr><td><img src="https://github.com/feast-dev.png?size=40" width="20" height="20" align="center">&nbsp; <b>Feast</b></td><td>Online store stale writes · Go server CVEs</td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7247">#7247</a> <a href="https://github.com/feast-dev/feast/pull/7277">#7277</a> <a href="https://github.com/feast-dev/feast/pull/7284">#7284</a></td><td align="center">–</td></tr>
+  <tr><td><img src="https://github.com/redis.png?size=40" width="20" height="20" align="center">&nbsp; <b>go-redis</b></td><td>Hash field expiration commands · test suite</td><td align="center"><a href="https://github.com/redis/go-redis/pull/4465">#4465</a> <a href="https://github.com/redis/go-redis/pull/4480">#4480</a></td><td align="center"><a href="https://github.com/redis/go-redis/pull/4491">#4491</a></td></tr>
+  <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" align="center">&nbsp; <b>Apache Airflow</b></td><td>Task SDK default_args copying</td><td align="center">–</td><td align="center"><a href="https://github.com/apache/airflow/pull/78072">#78072</a></td></tr>
+  <tr><td><img src="https://github.com/JdeRobot.png?size=40" width="20" height="20" align="center">&nbsp; <b>JdeRobot</b></td><td>Robotics Academy exercises</td><td align="center"><a href="https://github.com/JdeRobot/RoboticsAcademy/pull/4143">#4143</a></td><td align="center">–</td></tr>
+</table>
+
+<sub>Also reported bugs in JdeRobot <a href="https://github.com/JdeRobot/RoboticsAcademy/issues/4161">RoboticsAcademy</a>, <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696">PerceptionMetrics</a> and <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310">RoboticsApplicationManager</a>.</sub>
 
 ### Toolbox
 
