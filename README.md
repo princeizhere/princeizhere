@@ -23,9 +23,14 @@
 | [react/react-native](https://github.com/react/react-native/pull/60247) | Stable cell ref callbacks in VirtualizedList | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
 | [feast-dev/feast](https://github.com/feast-dev/feast/pull/7247) | Security updates for the Go feature server image (fixes reported CVEs) | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
 | [feast-dev/feast](https://github.com/feast-dev/feast/pull/7277) | Postgres online store no longer lets an older write overwrite a newer value | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
-| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/pull/4143) | Fix missing exercise card image for Machine Vision | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [feast-dev/feast](https://github.com/feast-dev/feast/pull/7284) | Same stale-write fix for the MySQL online store | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
 | [redis/go-redis](https://github.com/redis/go-redis/pull/4465) | Test suite now honors `REDIS_PORT` | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [redis/go-redis](https://github.com/redis/go-redis/pull/4480) | Fix the default Redis port in the testing docs | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/pull/4143) | Fix missing exercise card image for Machine Vision | ![merged](https://img.shields.io/badge/-merged-8250df?style=flat-square) |
+| [apache/airflow](https://github.com/apache/airflow/pull/78072) | Copy `executor_config` per task when inherited from `default_args` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
+| [redis/go-redis](https://github.com/redis/go-redis/pull/4491) | `HGetDel`/`HGetEX` variants that keep missing fields as nil | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 | [react/react-native](https://github.com/react/react-native/pull/60506) | FlatList with `numColumns` no longer reports visible items as hidden in `onViewableItemsChanged` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
+| [react/react](https://github.com/react/react/pull/38366) | Prevent scheduler work reentrancy | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 
 ### Toolbox
 
