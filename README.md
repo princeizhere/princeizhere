@@ -31,6 +31,9 @@
 | [redis/go-redis](https://github.com/redis/go-redis/pull/4491) | `HGetDel`/`HGetEX` variants that keep missing fields as nil | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 | [react/react-native](https://github.com/react/react-native/pull/60506) | FlatList with `numColumns` no longer reports visible items as hidden in `onViewableItemsChanged` | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
 | [react/react](https://github.com/react/react/pull/38366) | Prevent scheduler work reentrancy | ![in review](https://img.shields.io/badge/-in%20review-6e7781?style=flat-square) |
+| [JdeRobot/RoboticsAcademy](https://github.com/JdeRobot/RoboticsAcademy/issues/4161) | Reported: pressing play after pause restarts the user code instead of resuming it | ![issue open](https://img.shields.io/badge/-issue%20open-1f883d?style=flat-square) |
+| [JdeRobot/PerceptionMetrics](https://github.com/JdeRobot/PerceptionMetrics/issues/696) | Reported: detection evaluation counts classes missing from the ontology as class 0 | ![issue open](https://img.shields.io/badge/-issue%20open-1f883d?style=flat-square) |
+| [JdeRobot/RoboticsApplicationManager](https://github.com/JdeRobot/RoboticsApplicationManager/issues/310) | Reported: robot keeps moving after the user code crashes | ![issue closed](https://img.shields.io/badge/-issue%20resolved-8250df?style=flat-square) |
 
 ### Toolbox
 
