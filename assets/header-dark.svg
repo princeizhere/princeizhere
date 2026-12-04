@@ -7,7 +7,7 @@
 <text x="66" y="156" font-size="22" fill="#9198a1">AI agents  ·  LLM evaluation  ·  ML systems</text>
 <rect x="66" y="188" width="176" height="33" rx="16.5" fill="#21262d" stroke="#30363d"/><text x="154.0" y="210.26" text-anchor="middle" font-size="16" fill="#9198a1" font-weight="500">CS @ BITS Pilani</text>
 <rect x="254" y="188" width="297" height="33" rx="16.5" fill="#21262d" stroke="#30363d"/><text x="402.5" y="210.26" text-anchor="middle" font-size="16" fill="#bc8cff" font-weight="500">Meta PyTorch OpenEnv finalist</text>
-<rect x="563" y="188" width="176" height="33" rx="16.5" fill="#21262d" stroke="#30363d"/><text x="651.0" y="210.26" text-anchor="middle" font-size="16" fill="#3fb950" font-weight="500">5 merged OSS PRs</text>
+<rect x="563" y="188" width="176" height="33" rx="16.5" fill="#21262d" stroke="#30363d"/><text x="651.0" y="210.26" text-anchor="middle" font-size="16" fill="#3fb950" font-weight="500">7 merged OSS PRs</text>
 <text x="66" y="262" font-size="17" font-style="italic" fill="#9198a1">How do we know an AI system is actually reliable, and not just lucky?</text>
 <circle cx="985" cy="150" r="92" fill="none" stroke="#30363d" stroke-width="2" stroke-dasharray="5 6"/>
 <text x="985" y="146" text-anchor="middle" font-size="15" font-weight="600" fill="#e6edf3">agent</text>
