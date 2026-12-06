@@ -2,10 +2,6 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=4"><img src="assets/header-light.svg?v=4" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
 </p>
 
-<p align="center">
-  <a href="https://princeizhere.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg?v=99f81db8"><img src="assets/btn-portfolio-light.svg?v=99f81db8" alt="Portfolio: princeizhere.github.io"></picture></a>
-</p>
-
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
 
 <p align="center">
