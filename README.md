@@ -12,7 +12,6 @@
 </p>
 
 <p align="center">
-  <a href="https://princekumar9099-email-triage-env-v2.hf.space"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-benchmark-dark.svg?v=1bb63325"><img src="assets/btn-benchmark-light.svg?v=1bb63325" alt="Try the benchmark on Hugging Face"></picture></a>&nbsp;&nbsp;
   <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
 </p>
 
