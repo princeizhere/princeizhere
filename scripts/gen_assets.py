@@ -6,8 +6,10 @@ import sys
 
 from PIL import Image, ImageFont
 
-OUT = sys.argv[1]
-AVATAR = sys.argv[2]
+# Set by the caller when run as a script. scripts/oss.py imports this module and
+# sets AVATAR_B64 from the avatar already embedded in assets/header-dark.svg.
+AVATAR = None
+AVATAR_B64 = None
 
 FONT = "ui-rounded,'SF Pro Rounded','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
 _measure = ImageFont.truetype("DejaVuSans-Bold.ttf", 100)
@@ -55,6 +57,8 @@ def pill(x, y, text, size, fill, color, t, h=None, pad=16, shadow=3, weight=700)
 
 
 def avatar_data():
+    if AVATAR_B64:
+        return AVATAR_B64
     im = Image.open(AVATAR).convert("RGB").resize((240, 240), Image.LANCZOS)
     buf = io.BytesIO()
     im.save(buf, "JPEG", quality=88)
@@ -166,9 +170,12 @@ def card(t, c):
     return "".join(s)
 
 
-merged = int(sys.argv[3])
-for mode, t in THEMES.items():
-    open(f"{OUT}/header-{mode}.svg", "w").write(header(t, merged))
-    for key, c in CARDS.items():
-        open(f"{OUT}/card-{key}-{mode}.svg", "w").write(card(t, c))
-print("written")
+if __name__ == "__main__":
+    OUT = sys.argv[1]
+    AVATAR = sys.argv[2]
+    merged = int(sys.argv[3])
+    for mode, t in THEMES.items():
+        open(f"{OUT}/header-{mode}.svg", "w").write(header(t, merged))
+        for key, c in CARDS.items():
+            open(f"{OUT}/card-{key}-{mode}.svg", "w").write(card(t, c))
+    print("written")

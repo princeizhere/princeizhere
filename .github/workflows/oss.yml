@@ -1,0 +1,45 @@
+name: Update open source section
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"  # every 3 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: oss
+  cancel-in-progress: true
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow and the font used to measure text
+        run: |
+          pip install pillow
+          sudo apt-get install -y fonts-dejavu-core
+
+      - name: Rebuild cards and README
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/oss.py
+
+      - name: Commit if something changed
+        run: |
+          git add -A README.md assets
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Update open source section"
+            git push
+          fi

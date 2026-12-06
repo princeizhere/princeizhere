@@ -18,21 +18,20 @@
 
 ### Open source
 
+<!-- OSS:START -->
 <p align="center">
-  <img src="https://img.shields.io/badge/merged_PRs-7-1d4ea8?style=flat-square" alt="7 merged PRs">
-  <img src="https://img.shields.io/badge/in_review-8-5f5e59?style=flat-square" alt="8 in review">
-  <img src="https://img.shields.io/badge/projects-6-3aa6ec?style=flat-square" alt="6 projects">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=1db2633f"><img src="assets/oss-stats-light.svg?v=db5f00eb" alt="7 merged PRs, 8 in review, 6 projects" width="100%"></picture>
 </p>
 
-<table>
-  <tr><th align="left">Project</th><th align="left">Area</th><th>Merged</th><th>In review</th></tr>
-  <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React Native</b></td><td>VirtualizedList ref callbacks · FlatList viewability</td><td align="center"><a href="https://github.com/react/react-native/pull/60247">#60247</a></td><td align="center"><a href="https://github.com/react/react-native/pull/60506">#60506</a></td></tr>
-  <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React</b></td><td>Scheduler reentrancy</td><td align="center">–</td><td align="center"><a href="https://github.com/react/react/pull/38366">#38366</a></td></tr>
-  <tr><td><img src="https://github.com/feast-dev.png?size=40" width="20" height="20" align="center">&nbsp; <b>Feast</b></td><td>Online store stale writes and reconnects · Go server CVEs</td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7247">#7247</a> <a href="https://github.com/feast-dev/feast/pull/7277">#7277</a> <a href="https://github.com/feast-dev/feast/pull/7284">#7284</a></td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7314">#7314</a> <a href="https://github.com/feast-dev/feast/pull/7315">#7315</a> <a href="https://github.com/feast-dev/feast/pull/7316">#7316</a></td></tr>
-  <tr><td><img src="https://github.com/redis.png?size=40" width="20" height="20" align="center">&nbsp; <b>go-redis</b></td><td>Hash field expiration commands · test suite</td><td align="center"><a href="https://github.com/redis/go-redis/pull/4465">#4465</a> <a href="https://github.com/redis/go-redis/pull/4480">#4480</a></td><td align="center"><a href="https://github.com/redis/go-redis/pull/4491">#4491</a></td></tr>
-  <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" align="center">&nbsp; <b>Apache Airflow</b></td><td>Task SDK default_args copying</td><td align="center">–</td><td align="center"><a href="https://github.com/apache/airflow/pull/78072">#78072</a></td></tr>
-  <tr><td><img src="https://github.com/JdeRobot.png?size=40" width="20" height="20" align="center">&nbsp; <b>JdeRobot</b></td><td>Robotics Academy exercises · pause and resume</td><td align="center"><a href="https://github.com/JdeRobot/RoboticsAcademy/pull/4143">#4143</a></td><td align="center"><a href="https://github.com/JdeRobot/RoboticsAcademy/pull/4165">#4165</a></td></tr>
-</table>
+<p align="center">
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=1b323fc4"><img src="assets/oss-feast-dev-feast-light.svg?v=836b6c90" alt="Feast" width="49%"></picture></a>
+  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=0f152147"><img src="assets/oss-redis-go-redis-light.svg?v=1258d6d5" alt="go-redis" width="49%"></picture></a>
+  <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4447a33b"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=1fdb77af" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
+  <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=b1d4a189"><img src="assets/oss-react-react-native-light.svg?v=45e24ee5" alt="React Native" width="49%"></picture></a>
+  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=9a28db04"><img src="assets/oss-apache-airflow-light.svg?v=dab7361a" alt="Apache Airflow" width="49%"></picture></a>
+  <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=660a8f89"><img src="assets/oss-react-react-light.svg?v=e9577b04" alt="React" width="49%"></picture></a>
+</p>
+<!-- OSS:END -->
 
 <sub>Also reported bugs in JdeRobot <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696">PerceptionMetrics</a> and <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310">RoboticsApplicationManager</a>.</sub>
 

@@ -1,0 +1,234 @@
+"""Rebuild the "Open source" part of the profile from my pull requests on GitHub.
+
+Reads every PR I opened in other people's repositories, then writes:
+  - assets/oss-stats-{dark,light}.svg       totals (merged, in review, projects)
+  - assets/oss-<owner>-<repo>-{dark,light}.svg   one card per project
+  - assets/header-{dark,light}.svg          only when the merged count changes
+  - the block between OSS:START and OSS:END in README.md
+
+Run by .github/workflows/oss.yml. Needs GH_TOKEN (the workflow's GITHUB_TOKEN is enough).
+Closed PRs that were not merged are left out.
+"""
+import base64
+import glob
+import hashlib
+import json
+import os
+import re
+import urllib.parse
+import urllib.request
+
+import gen_assets as g
+
+USER = "princeizhere"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ASSETS = os.path.join(ROOT, "assets")
+README = os.path.join(ROOT, "README.md")
+
+# Repositories that should not count as open-source contributions.
+EXCLUDE = {
+    "firstcontributions/first-contributions",  # practice PR
+    "ankitaa20tr/AI_Recruitment_Platform",  # team course project
+}
+
+# Display name and a short line about the work, per repository. A repository that
+# is not listed here still shows up, with its name and the title of the latest PR.
+PROJECTS = {
+    "react/react-native": ("React Native", "VirtualizedList ref callbacks · FlatList viewability"),
+    "react/react": ("React", "Scheduler reentrancy"),
+    "feast-dev/feast": ("Feast", "Online store stale writes and reconnects · Go server CVEs"),
+    "redis/go-redis": ("go-redis", "Hash field expiration commands · test suite"),
+    "apache/airflow": ("Apache Airflow", "Task SDK default_args copying"),
+    "JdeRobot/RoboticsAcademy": ("JdeRobot Robotics Academy", "Exercise cards · pause and resume"),
+}
+
+START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
+
+
+def api(url):
+    req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "profile-readme"})
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        req.add_header("Authorization", f"Bearer {token}")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def fetch_prs():
+    q = urllib.parse.quote(f"is:pr author:{USER} -user:{USER}")
+    items, page = [], 1
+    while True:
+        data = api(f"https://api.github.com/search/issues?q={q}&per_page=100&page={page}")
+        items += data["items"]
+        if len(items) >= data["total_count"] or not data["items"]:
+            break
+        page += 1
+    repos = {}
+    for it in items:
+        repo = it["repository_url"].split("/repos/")[1]
+        if repo in EXCLUDE:
+            continue
+        merged = bool(it.get("pull_request", {}).get("merged_at"))
+        if it["state"] == "closed" and not merged:
+            continue
+        repos.setdefault(repo, []).append(
+            {"number": it["number"], "title": it["title"], "merged": merged, "created": it["created_at"]}
+        )
+    for prs in repos.values():
+        prs.sort(key=lambda p: (not p["merged"], p["number"]))
+    return repos
+
+
+def avatar_b64(owner):
+    req = urllib.request.Request(f"https://github.com/{owner}.png?size=64", headers={"User-Agent": "profile-readme"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return base64.b64encode(r.read()).decode()
+
+
+def esc(text):
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def wrap(text, size, width):
+    lines, cur = [], ""
+    for word in text.split(" "):
+        test = f"{cur} {word}".strip()
+        if g.tw(test, size) <= width or not cur:
+            cur = test
+        else:
+            lines.append(cur)
+            cur = word
+    return lines + [cur] if cur else lines
+
+
+def project_card(t, name, area, prs, avatar):
+    W, H = 600, 240
+    INK = g.INK
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
+    s.append('<defs><clipPath id="logo"><circle cx="44" cy="46" r="17"/></clipPath></defs>')
+    s.append(f'<rect x="10" y="10" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="2" y="2" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    # project logo inside the same glowing ring the featured cards use
+    s.append(f'<circle cx="47" cy="49" r="22" fill="{INK}"/>')
+    s.append(f'<circle cx="44" cy="46" r="22" fill="{g.NAVY}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<circle cx="44" cy="46" r="19.5" fill="none" stroke="{g.GLOW}" stroke-width="3"/>')
+    s.append(f'<image x="27" y="29" width="34" height="34" clip-path="url(#logo)" xlink:href="data:image/png;base64,{avatar}"/>')
+    title_size = 23 if g.tw(name, 23) < 330 else 19
+    s.append(f'<text x="78" y="55" font-size="{title_size}" font-weight="800" fill="{t["title"]}">{esc(name)}</text>')
+
+    merged = sum(p["merged"] for p in prs)
+    tag = f"{merged} merged" if merged else "in review"
+    tag_w = g.tw(tag, 13) + 28
+    p, _ = g.pill(round(W - 30 - tag_w), 28, tag, 13, g.GLOW if merged else t["chip"], INK if merged else t["chip_text"], t, h=28, pad=14, weight=800)
+    s.append(f'<g transform="rotate(-3 {W - 30 - tag_w / 2:.0f} 42)">{p}</g>')
+
+    for i, line in enumerate(wrap(area, 17, 540)[:2]):
+        s.append(f'<text x="28" y="{104 + i * 25}" font-size="17" font-weight="500" fill="{t["body"]}">{esc(line)}</text>')
+
+    # one pill per PR: filled for merged, card coloured for in review
+    x, y, shown = 28, 174, 0
+    for pr in prs:
+        label = f"#{pr['number']}"
+        w = g.tw(label, 14.5) + 28 + 11
+        if x + w > W - 30:
+            rest = f"+{len(prs) - shown}"
+            p, _ = g.pill(x, y, rest, 14.5, t["chip"], t["chip_text"], t, h=32, pad=14)
+            s.append(p)
+            break
+        if pr["merged"]:
+            p, pw = g.pill(x, y, label, 14.5, g.SKIN, INK, t, h=32, pad=14, weight=800)
+        else:
+            p, pw = g.pill(x, y, label, 14.5, t["chip"], t["chip_text"], t, h=32, pad=14)
+        s.append(p)
+        x += pw + 11
+        shown += 1
+    s.append("</svg>")
+    return "".join(s)
+
+
+def stats_card(t, merged, review, projects):
+    W, H = 1200, 110
+    INK = g.INK
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
+    s.append(f'<rect x="11" y="11" width="{W - 15}" height="{H - 15}" rx="24" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="3" y="3" width="{W - 15}" height="{H - 15}" rx="24" fill="{t["bg"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    x = 36
+    for num, label, fill, color in [
+        (merged, "merged PRs", g.SKIN, INK),
+        (review, "in review", t["chip"], t["chip_text"]),
+        (projects, "projects", g.GLOW, INK),
+    ]:
+        p, w = g.pill(x, 28, f"{num}  {label}", 20, fill, color, t, h=46, pad=22, weight=800)
+        s.append(p)
+        x += w + 20
+    s.append(f'<text x="{W - 40}" y="58" text-anchor="end" font-size="16" font-style="italic" font-weight="500" fill="{t["muted"]}">filled = merged  ·  outlined = in review</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def picture(base, alt, width):
+    def ver(mode):
+        with open(os.path.join(ASSETS, f"{base}-{mode}.svg"), "rb") as f:
+            return hashlib.sha1(f.read()).hexdigest()[:8]
+    return (
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{base}-dark.svg?v={ver("dark")}">'
+        f'<img src="assets/{base}-light.svg?v={ver("light")}" alt="{alt}" width="{width}"></picture>'
+    )
+
+
+def main():
+    repos = fetch_prs()
+    order = sorted(repos, key=lambda r: (-sum(p["merged"] for p in repos[r]), -len(repos[r]), r.lower()))
+    merged = sum(p["merged"] for prs in repos.values() for p in prs)
+    review = sum(not p["merged"] for prs in repos.values() for p in prs)
+
+    for old in glob.glob(os.path.join(ASSETS, "oss-*.svg")):
+        os.remove(old)
+    avatars = {owner: avatar_b64(owner) for owner in {r.split("/")[0] for r in order}}
+    for mode, t in g.THEMES.items():
+        with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
+            f.write(stats_card(t, merged, review, len(order)))
+        for repo in order:
+            name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
+            slug = repo.replace("/", "-").lower()
+            with open(os.path.join(ASSETS, f"oss-{slug}-{mode}.svg"), "w") as f:
+                f.write(project_card(t, name, area, repos[repo], avatars[repo.split("/")[0]]))
+
+    # header pill "N merged OSS PRs": only rebuild when the number changed
+    header_dark = os.path.join(ASSETS, "header-dark.svg")
+    current = open(header_dark).read()
+    m = re.search(r">(\d+) merged OSS PRs<", current)
+    if not m or int(m.group(1)) != merged:
+        g.AVATAR_B64 = re.search(r"base64,([A-Za-z0-9+/=]+)", current).group(1)
+        for mode, t in g.THEMES.items():
+            with open(os.path.join(ASSETS, f"header-{mode}.svg"), "w") as f:
+                f.write(g.header(t, merged))
+
+    links = []
+    for repo in order:
+        slug = repo.replace("/", "-").lower()
+        name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
+        url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
+        links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "49%")}</a>')
+    block = "\n".join(
+        [
+            START,
+            '<p align="center">',
+            f'  {picture("oss-stats", f"{merged} merged PRs, {review} in review, {len(order)} projects", "100%")}',
+            "</p>",
+            "",
+            '<p align="center">',
+            *links,
+            "</p>",
+            END,
+        ]
+    )
+    text = open(README).read()
+    text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
+    with open(README, "w") as f:
+        f.write(text)
+    print(f"{merged} merged, {review} in review, {len(order)} projects")
+
+
+if __name__ == "__main__":
+    main()
