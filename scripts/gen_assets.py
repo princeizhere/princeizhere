@@ -274,6 +274,25 @@ def banner(t, text):
     return "".join(s)
 
 
+def heading(t, text):
+    """Section title: a navy pill with the ring icon, then a dashed orbit line."""
+    W, H, size, h = 1200, 72, 24, 50
+    pw = round(tw(text, size) + 36 + 38)
+    y = 8
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(f'<rect x="8" y="{y + 5}" width="{pw}" height="{h}" rx="{h / 2}" fill="{INK}"/>')
+    s.append(f'<rect x="3" y="{y}" width="{pw}" height="{h}" rx="{h / 2}" fill="{NAVY}" stroke="{INK}" stroke-width="3.5"/>')
+    cy = y + h / 2
+    s.append(f'<circle cx="32" cy="{cy}" r="11" fill="{NAVY}" stroke="{INK}" stroke-width="2.5"/>')
+    s.append(f'<circle cx="32" cy="{cy}" r="6.5" fill="none" stroke="{GLOW}" stroke-width="3"/>')
+    s.append(f'<text x="54" y="{cy + size * 0.36:.1f}" font-size="{size}" font-weight="800" fill="#f6ead6">{text}</text>')
+    x1, x2 = pw + 22, W - 30
+    s.append(f'<line x1="{x1}" y1="{cy}" x2="{x2}" y2="{cy}" stroke="{t["orbit"]}" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round" opacity="0.8"/>')
+    s.append(f'<polygon points="{x2 + 14},{cy} {x2 - 2},{cy - 8} {x2 - 2},{cy + 8}" fill="{GLOW}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
+    s.append("</svg>")
+    return "".join(s)
+
+
 # Small buttons and banners. Each is written as <name>-dark.svg and <name>-light.svg.
 EXTRAS = {
     "btn-benchmark": lambda t: button(t, "Try the benchmark", "glow"),
@@ -283,6 +302,10 @@ EXTRAS = {
     "label-bugs": lambda t: button(t, "Also reported bugs in", "muted", arrow=False, ring=False, size=14),
     "btn-bug-perceptionmetrics": lambda t: button(t, "PerceptionMetrics #696", "navy", ring=False, size=14),
     "btn-bug-ram": lambda t: button(t, "RoboticsApplicationManager #310", "navy", ring=False, size=14),
+    "heading-featured": lambda t: heading(t, "Featured work"),
+    "heading-oss": lambda t: heading(t, "Open source"),
+    "heading-toolbox": lambda t: heading(t, "Toolbox"),
+    "heading-contact": lambda t: heading(t, "Get in touch"),
     "banner-open-to": lambda t: banner(t, "Open to research internships and collaborations on AI evaluation and ML systems."),
 }
 

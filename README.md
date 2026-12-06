@@ -2,7 +2,7 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=4"><img src="assets/header-light.svg?v=4" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
 </p>
 
-### Featured work
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
 
 <p align="center">
   <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg?v=3"><img src="assets/card-openenv-light.svg?v=3" alt="Email Triage Eval Env" width="49%"></picture></a>
@@ -16,7 +16,7 @@
   <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
 </p>
 
-### Open source
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-oss-dark.svg?v=d48b3439"><img src="assets/heading-oss-light.svg?v=1ba1cbf8" alt="Open source" width="100%"></picture></p>
 
 <!-- OSS:START -->
 <p align="center">
@@ -39,13 +39,13 @@
   <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-ram-dark.svg?v=2a663f0d"><img src="assets/btn-bug-ram-light.svg?v=2a663f0d" alt="JdeRobot RoboticsApplicationManager #310"></picture></a>
 </p>
 
-### Toolbox
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-toolbox-dark.svg?v=62d255fa"><img src="assets/heading-toolbox-light.svg?v=766a49c1" alt="Toolbox" width="100%"></picture></p>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg?v=1a861b31"><img src="assets/toolbox-light.svg?v=8e734a22" alt="Languages: Python, TypeScript, Java, Go. Frameworks: FastAPI, Node.js, Spring, Next.js, React. Data and infra: PostgreSQL, Redis, Docker, Kubernetes, AWS, Terraform, GitHub Actions, Prometheus, Grafana. AI: LLM APIs, function calling, agent loops, RAG, embeddings, agent evaluation, Qdrant, ChromaDB" width="100%"></picture>
 </p>
 
-### Get in touch
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-contact-dark.svg?v=c99adade"><img src="assets/heading-contact-light.svg?v=61faf31b" alt="Get in touch" width="100%"></picture></p>
 
 <p align="center">
   <a href="mailto:princekumar05.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg?v=fe659fbc"><img src="assets/btn-email-light.svg?v=fe659fbc" alt="Email princekumar05.work@gmail.com"></picture></a>&nbsp;&nbsp;
