@@ -158,7 +158,7 @@ def card(t, c):
     s.append(f'<text x="64" y="53" font-size="23" font-weight="800" fill="{t["title"]}">{c["title"]}</text>')
     tag_w = tw(c["tag"], 13) + 28
     p, _ = pill(round(W - 30 - tag_w), 28, c["tag"], 13, t["pill_tag"], t["pill_tag_text"], t, h=28, pad=14, shadow=3, weight=800)
-    s.append(f'<g transform="rotate(-3 {W - 30 - tag_w / 2:.0f} 42)">{p}</g>')
+    s.append(p)
     for i, line in enumerate(c["lines"]):
         s.append(f'<text x="28" y="{98 + i * 26}" font-size="17" font-weight="500" fill="{t["body"]}">{line}</text>')
     x = 28
@@ -166,6 +166,51 @@ def card(t, c):
         p, w = pill(x, 174, tech, 14.5, t["tech"], t["tech_text"], t, h=32, pad=14)
         s.append(p)
         x += w + 11
+    s.append("</svg>")
+    return "".join(s)
+
+
+TOOLBOX = [
+    ("Languages", ["Python", "TypeScript", "Java", "Go"]),
+    ("Frameworks", ["FastAPI", "Node.js", "Spring", "Next.js", "React"]),
+    ("Data and infra", ["PostgreSQL", "Redis", "Docker", "Kubernetes", "AWS", "Terraform", "GitHub Actions", "Prometheus", "Grafana"]),
+    ("AI", ["LLM APIs", "Function calling", "Agent loops", "RAG", "Embeddings", "Agent evaluation", "Qdrant", "ChromaDB"]),
+]
+
+
+def toolbox(t):
+    W = 1200
+    x0, row_h, pill_h, gap = 228, 50, 34, 9
+    rows = []
+    for label, items in TOOLBOX:
+        x, lines, line = x0, [], []
+        for item in items:
+            w = round(tw(item, 14) + 24)
+            if line and x + w > W - 40:
+                lines.append(line)
+                line, x = [], x0
+            line.append((x, item))
+            x += w + gap
+        lines.append(line)
+        rows.append((label, lines))
+    H = 40 + sum(len(lines) for _, lines in rows) * row_h + 14
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(f'<rect x="12" y="12" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="3" y="3" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    y = 34
+    frameworks = (NAVY_HI, "#f6ead6") if t["card"] == NAVY else (t["chip"], t["chip_text"])
+    ai = (SKIN, INK) if t["card"] == NAVY else (NAVY, "#f6ead6")
+    colors = [(t["tech"], t["tech_text"]), frameworks, (GLOW, INK), ai]
+    for i, (label, lines) in enumerate(rows):
+        fill, color = colors[i % len(colors)]
+        s.append(f'<circle cx="46" cy="{y + pill_h / 2}" r="11" fill="{NAVY}" stroke="{INK}" stroke-width="3"/>')
+        s.append(f'<circle cx="46" cy="{y + pill_h / 2}" r="6.5" fill="none" stroke="{GLOW}" stroke-width="3"/>')
+        s.append(f'<text x="68" y="{y + pill_h / 2 + 7}" font-size="19" font-weight="800" fill="{t["title"]}">{label}</text>')
+        for line in lines:
+            for x, item in line:
+                p, _ = pill(x, y, item, 14, fill, color, t, h=pill_h, pad=12)
+                s.append(p)
+            y += row_h
     s.append("</svg>")
     return "".join(s)
 
@@ -178,4 +223,5 @@ if __name__ == "__main__":
         open(f"{OUT}/header-{mode}.svg", "w").write(header(t, merged))
         for key, c in CARDS.items():
             open(f"{OUT}/card-{key}-{mode}.svg", "w").write(card(t, c))
+        open(f"{OUT}/toolbox-{mode}.svg", "w").write(toolbox(t))
     print("written")

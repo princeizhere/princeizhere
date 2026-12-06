@@ -5,10 +5,10 @@
 ### Featured work
 
 <p align="center">
-  <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg?v=2"><img src="assets/card-openenv-light.svg?v=2" alt="Email Triage Eval Env" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg?v=2"><img src="assets/card-agent-light.svg?v=2" alt="Website Automation Agent" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg?v=2"><img src="assets/card-rag-light.svg?v=2" alt="NotebookRAG" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg?v=2"><img src="assets/card-helpdesk-light.svg?v=2" alt="HelpDesk" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg?v=3"><img src="assets/card-openenv-light.svg?v=3" alt="Email Triage Eval Env" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg?v=3"><img src="assets/card-agent-light.svg?v=3" alt="Website Automation Agent" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg?v=3"><img src="assets/card-rag-light.svg?v=3" alt="NotebookRAG" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg?v=3"><img src="assets/card-helpdesk-light.svg?v=3" alt="HelpDesk" width="49%"></picture></a>
 </p>
 
 <p align="center">
@@ -38,11 +38,8 @@
 ### Toolbox
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,ts,java,go,fastapi,nodejs,spring,nextjs,react&perline=9" alt="Languages and frameworks"><br>
-  <img src="https://skillicons.dev/icons?i=postgres,redis,docker,kubernetes,aws,terraform,githubactions,prometheus,grafana&perline=9" alt="Data and infrastructure">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/toolbox-dark.svg?v=1a861b31"><img src="assets/toolbox-light.svg?v=8e734a22" alt="Languages: Python, TypeScript, Java, Go. Frameworks: FastAPI, Node.js, Spring, Next.js, React. Data and infra: PostgreSQL, Redis, Docker, Kubernetes, AWS, Terraform, GitHub Actions, Prometheus, Grafana. AI: LLM APIs, function calling, agent loops, RAG, embeddings, agent evaluation, Qdrant, ChromaDB" width="100%"></picture>
 </p>
-
-<p align="center"><sub>Also: LLM APIs · function calling and agent loops · RAG · embeddings · agent evaluation · Qdrant · ChromaDB</sub></p>
 
 ### Get in touch
 
