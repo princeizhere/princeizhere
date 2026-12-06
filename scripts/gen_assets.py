@@ -215,6 +215,66 @@ def toolbox(t):
     return "".join(s)
 
 
+def button(t, text, style, arrow=True, ring=True, size=17):
+    """A standalone pill button with the card shadow, sized to its text."""
+    h, pad = round(size * 2.6), round(size * 1.05)
+    fill, color = {
+        "glow": (GLOW, INK),
+        "skin": (SKIN, INK),
+        "navy": (NAVY, "#f6ead6"),
+        "plain": (t["chip"], t["chip_text"]),
+        "muted": (t["tech"], t["tech_text"]),
+    }[style]
+    label = f"{text}  \u2197" if arrow else text
+    left = 34 if ring else 0
+    w = round(tw(label, size) + pad * 2 + left)
+    W, H = w + 8, h + 8
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(f'<rect x="5" y="5" width="{w}" height="{h}" rx="{h / 2}" fill="{INK}"/>')
+    s.append(f'<rect x="1.5" y="1.5" width="{w}" height="{h}" rx="{h / 2}" fill="{fill}" stroke="{INK}" stroke-width="3"/>')
+    if ring:
+        cy = 1.5 + h / 2
+        s.append(f'<circle cx="{1.5 + pad + 6}" cy="{cy}" r="10" fill="{NAVY}" stroke="{INK}" stroke-width="2.5"/>')
+        s.append(f'<circle cx="{1.5 + pad + 6}" cy="{cy}" r="5.5" fill="none" stroke="{GLOW}" stroke-width="2.5"/>')
+    s.append(f'<text x="{1.5 + pad + left}" y="{1.5 + h / 2 + size * 0.36:.1f}" font-size="{size}" font-weight="800" fill="{color}">{label}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+def banner(t, text):
+    W, H = 1200, 96
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(f'<rect x="12" y="12" width="{W - 16}" height="{H - 16}" rx="26" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="3" y="3" width="{W - 16}" height="{H - 16}" rx="26" fill="{t["bg"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    tw_ = tw(text, 21)
+    x = (W - 16) / 2 - (tw_ + 40) / 2 + 3
+    cy = 3 + (H - 16) / 2
+    s.append(f'<circle cx="{x + 13}" cy="{cy}" r="13" fill="{NAVY}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<circle cx="{x + 13}" cy="{cy}" r="7.5" fill="none" stroke="{GLOW}" stroke-width="3.5"/>')
+    s.append(f'<text x="{x + 40}" y="{cy + 7.5:.1f}" font-size="21" font-style="italic" font-weight="600" fill="{t["sub"]}">{text}</text>')
+    s.append("</svg>")
+    return "".join(s)
+
+
+# Small buttons and banners. Each is written as <name>-dark.svg and <name>-light.svg.
+EXTRAS = {
+    "btn-benchmark": lambda t: button(t, "Try the benchmark", "glow"),
+    "btn-notebookrag": lambda t: button(t, "Try NotebookRAG", "skin"),
+    "btn-email": lambda t: button(t, "princekumar05.work@gmail.com", "glow", arrow=False),
+    "btn-linkedin": lambda t: button(t, "LinkedIn", "skin"),
+    "label-bugs": lambda t: button(t, "Also reported bugs in", "muted", arrow=False, ring=False, size=14),
+    "btn-bug-perceptionmetrics": lambda t: button(t, "PerceptionMetrics #696", "navy", ring=False, size=14),
+    "btn-bug-ram": lambda t: button(t, "RoboticsApplicationManager #310", "navy", ring=False, size=14),
+    "banner-open-to": lambda t: banner(t, "Open to research internships and collaborations on AI evaluation and ML systems."),
+}
+
+
+def write_extras(out):
+    for mode, t in THEMES.items():
+        for name, fn in EXTRAS.items():
+            open(f"{out}/{name}-{mode}.svg", "w").write(fn(t))
+
+
 if __name__ == "__main__":
     OUT = sys.argv[1]
     AVATAR = sys.argv[2]
@@ -224,4 +284,5 @@ if __name__ == "__main__":
         for key, c in CARDS.items():
             open(f"{OUT}/card-{key}-{mode}.svg", "w").write(card(t, c))
         open(f"{OUT}/toolbox-{mode}.svg", "w").write(toolbox(t))
+    write_extras(OUT)
     print("written")

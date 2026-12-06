@@ -161,7 +161,15 @@ def stats_card(t, merged, review, projects):
         p, w = g.pill(x, 28, f"{num}  {label}", 20, fill, color, t, h=46, pad=22, weight=800)
         s.append(p)
         x += w + 20
-    s.append(f'<text x="{W - 40}" y="58" text-anchor="end" font-size="16" font-style="italic" font-weight="500" fill="{t["muted"]}">filled = merged  ·  outlined = in review</text>')
+    # key for the PR pills on the project cards
+    review_w = g.tw("in review", 14.5) + 28
+    merged_w = g.tw("merged", 14.5) + 28
+    x = W - 44 - review_w
+    p, _ = g.pill(round(x), 35, "in review", 14.5, t["chip"], t["chip_text"], t, h=32, pad=14)
+    s.append(p)
+    x -= merged_w + 11
+    p, _ = g.pill(round(x), 35, "merged", 14.5, g.SKIN, INK, t, h=32, pad=14, weight=800)
+    s.append(p)
     s.append("</svg>")
     return "".join(s)
 

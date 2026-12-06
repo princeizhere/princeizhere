@@ -12,15 +12,15 @@
 </p>
 
 <p align="center">
-  <a href="https://princekumar9099-email-triage-env-v2.hf.space"><img src="https://img.shields.io/badge/Try_the_benchmark-Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Try the benchmark"></a>
-  <a href="https://note-book-llm-rag-tau.vercel.app"><img src="https://img.shields.io/badge/Try_NotebookRAG-Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Try NotebookRAG"></a>
+  <a href="https://princekumar9099-email-triage-env-v2.hf.space"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-benchmark-dark.svg?v=1bb63325"><img src="assets/btn-benchmark-light.svg?v=1bb63325" alt="Try the benchmark on Hugging Face"></picture></a>&nbsp;&nbsp;
+  <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
 </p>
 
 ### Open source
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=1db2633f"><img src="assets/oss-stats-light.svg?v=db5f00eb" alt="7 merged PRs, 8 in review, 6 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=370b725d"><img src="assets/oss-stats-light.svg?v=cc262873" alt="7 merged PRs, 8 in review, 6 projects" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -33,7 +33,11 @@
 </p>
 <!-- OSS:END -->
 
-<sub>Also reported bugs in JdeRobot <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696">PerceptionMetrics</a> and <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310">RoboticsApplicationManager</a>.</sub>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-bugs-dark.svg?v=750d6267"><img src="assets/label-bugs-light.svg?v=173ed483" alt="Also reported bugs in"></picture>&nbsp;
+  <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-perceptionmetrics-dark.svg?v=3a1fe8f8"><img src="assets/btn-bug-perceptionmetrics-light.svg?v=3a1fe8f8" alt="JdeRobot PerceptionMetrics #696"></picture></a>&nbsp;
+  <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-ram-dark.svg?v=2a663f0d"><img src="assets/btn-bug-ram-light.svg?v=2a663f0d" alt="JdeRobot RoboticsApplicationManager #310"></picture></a>
+</p>
 
 ### Toolbox
 
@@ -44,8 +48,10 @@
 ### Get in touch
 
 <p align="center">
-  <a href="mailto:princekumar05.work@gmail.com"><img src="https://img.shields.io/badge/Email-princekumar05.work-0a2f6e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://www.linkedin.com/in/princeizhere/"><img src="https://img.shields.io/badge/LinkedIn-princeizhere-1d4ea8?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:princekumar05.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg?v=fe659fbc"><img src="assets/btn-email-light.svg?v=fe659fbc" alt="Email princekumar05.work@gmail.com"></picture></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/princeizhere/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg?v=8ff48613"><img src="assets/btn-linkedin-light.svg?v=8ff48613" alt="LinkedIn"></picture></a>
 </p>
 
-<p align="center"><sub>Open to research internships and collaborations on AI evaluation and ML systems.</sub></p>
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-open-to-dark.svg?v=353b0dc8"><img src="assets/banner-open-to-light.svg?v=d983447e" alt="Open to research internships and collaborations on AI evaluation and ML systems." width="100%"></picture>
+</p>
