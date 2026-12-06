@@ -5,6 +5,7 @@ Reads every PR I opened in other people's repositories, then writes:
   - assets/oss-<owner>-<repo>-{dark,light}.svg   one card per project
   - assets/header-{dark,light}.svg          only when the merged count changes
   - the block between OSS:START and OSS:END in README.md
+  - assets/oss.json, the same data for the portfolio site
 
 Run by .github/workflows/oss.yml. Needs GH_TOKEN (the workflow's GITHUB_TOKEN is enough).
 Closed PRs that were not merged are left out.
@@ -235,6 +236,27 @@ def main():
     text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
     with open(README, "w") as f:
         f.write(text)
+    # same data as JSON, read by the portfolio site (princeizhere.github.io)
+    data = {
+        "merged": merged,
+        "in_review": review,
+        "projects": [
+            {
+                "repo": repo,
+                "name": PROJECTS.get(repo, (repo.split("/")[1],))[0],
+                "area": PROJECTS.get(repo, (None, repos[repo][-1]["title"]))[1],
+                "prs": [
+                    {"number": p["number"], "title": p["title"], "merged": p["merged"],
+                     "url": f"https://github.com/{repo}/pull/{p['number']}"}
+                    for p in repos[repo]
+                ],
+            }
+            for repo in order
+        ],
+    }
+    with open(os.path.join(ASSETS, "oss.json"), "w") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
     print(f"{merged} merged, {review} in review, {len(order)} projects")
 
 

@@ -1,0 +1,138 @@
+{
+ "merged": 7,
+ "in_review": 8,
+ "projects": [
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "area": "Online store stale writes and reconnects \u00b7 Go server CVEs",
+   "prs": [
+    {
+     "number": 7247,
+     "title": "fix: Apply Debian security updates in the Go feature server image",
+     "merged": true,
+     "url": "https://github.com/feast-dev/feast/pull/7247"
+    },
+    {
+     "number": 7277,
+     "title": "fix: Don't let an older write overwrite a newer value in the Postgres online store",
+     "merged": true,
+     "url": "https://github.com/feast-dev/feast/pull/7277"
+    },
+    {
+     "number": 7284,
+     "title": "fix: Don't let an older write overwrite a newer value in the MySQL online store",
+     "merged": true,
+     "url": "https://github.com/feast-dev/feast/pull/7284"
+    },
+    {
+     "number": 7314,
+     "title": "fix: Don't let older writes overwrite newer rows in the SingleStore online store",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7314"
+    },
+    {
+     "number": 7315,
+     "title": "fix: Reconnect the MySQL online store after the server drops an idle connection",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7315"
+    },
+    {
+     "number": 7316,
+     "title": "fix: Reconnect the Postgres online store after the server drops the connection",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7316"
+    }
+   ]
+  },
+  {
+   "repo": "redis/go-redis",
+   "name": "go-redis",
+   "area": "Hash field expiration commands \u00b7 test suite",
+   "prs": [
+    {
+     "number": 4465,
+     "title": "fix(tests): honor REDIS_PORT in the ginkgo suite",
+     "merged": true,
+     "url": "https://github.com/redis/go-redis/pull/4465"
+    },
+    {
+     "number": 4480,
+     "title": "docs(skills): fix REDIS_PORT default port in testing skill",
+     "merged": true,
+     "url": "https://github.com/redis/go-redis/pull/4480"
+    },
+    {
+     "number": 4491,
+     "title": "feat(cmd): add HGetDel/HGetEX variants that keep nil fields",
+     "merged": false,
+     "url": "https://github.com/redis/go-redis/pull/4491"
+    }
+   ]
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot Robotics Academy",
+   "area": "Exercise cards \u00b7 pause and resume",
+   "prs": [
+    {
+     "number": 4143,
+     "title": "Rename machine_vision teaser so the exercise card shows it",
+     "merged": true,
+     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4143"
+    },
+    {
+     "number": 4165,
+     "title": "Return after resuming so play does not restart the paused app",
+     "merged": false,
+     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4165"
+    }
+   ]
+  },
+  {
+   "repo": "react/react-native",
+   "name": "React Native",
+   "area": "VirtualizedList ref callbacks \u00b7 FlatList viewability",
+   "prs": [
+    {
+     "number": 60247,
+     "title": "fix(virtualized-lists): keep cell ref callbacks stable across renders",
+     "merged": true,
+     "url": "https://github.com/react/react-native/pull/60247"
+    },
+    {
+     "number": 60506,
+     "title": "fix(FlatList): don't report visible items as hidden when rows change with numColumns",
+     "merged": false,
+     "url": "https://github.com/react/react-native/pull/60506"
+    }
+   ]
+  },
+  {
+   "repo": "apache/airflow",
+   "name": "Apache Airflow",
+   "area": "Task SDK default_args copying",
+   "prs": [
+    {
+     "number": 78072,
+     "title": "Copy executor_config per task when inherited from default_args",
+     "merged": false,
+     "url": "https://github.com/apache/airflow/pull/78072"
+    }
+   ]
+  },
+  {
+   "repo": "react/react",
+   "name": "React",
+   "area": "Scheduler reentrancy",
+   "prs": [
+    {
+     "number": 38366,
+     "title": "Prevent scheduler work reentrancy",
+     "merged": false,
+     "url": "https://github.com/react/react/pull/38366"
+    }
+   ]
+  }
+ ]
+}
