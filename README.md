@@ -47,6 +47,7 @@
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-contact-dark.svg?v=c99adade"><img src="assets/heading-contact-light.svg?v=61faf31b" alt="Get in touch" width="100%"></picture></p>
 
 <p align="center">
+  <a href="https://princeizhere.github.io"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-portfolio-dark.svg?v=99f81db8"><img src="assets/btn-portfolio-light.svg?v=99f81db8" alt="Portfolio"></picture></a>&nbsp;&nbsp;
   <a href="mailto:princekumar05.work@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-email-dark.svg?v=fe659fbc"><img src="assets/btn-email-light.svg?v=fe659fbc" alt="Email princekumar05.work@gmail.com"></picture></a>&nbsp;&nbsp;
   <a href="https://www.linkedin.com/in/princeizhere/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-linkedin-dark.svg?v=8ff48613"><img src="assets/btn-linkedin-light.svg?v=8ff48613" alt="LinkedIn"></picture></a>
 </p>

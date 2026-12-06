@@ -296,6 +296,7 @@ def heading(t, text):
 # Small buttons and banners. Each is written as <name>-dark.svg and <name>-light.svg.
 EXTRAS = {
     "btn-notebookrag": lambda t: button(t, "Try NotebookRAG", "skin"),
+    "btn-portfolio": lambda t: button(t, "Portfolio", "navy"),
     "btn-email": lambda t: button(t, "princekumar05.work@gmail.com", "glow", arrow=False),
     "btn-linkedin": lambda t: button(t, "LinkedIn", "skin"),
     "label-bugs": lambda t: button(t, "Also reported bugs in", "muted", arrow=False, ring=False, size=14),
