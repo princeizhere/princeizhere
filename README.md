@@ -20,7 +20,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/merged_PRs-7-8250df?style=flat-square" alt="7 merged PRs">
-  <img src="https://img.shields.io/badge/in_review-4-6e7781?style=flat-square" alt="4 in review">
+  <img src="https://img.shields.io/badge/in_review-7-6e7781?style=flat-square" alt="7 in review">
   <img src="https://img.shields.io/badge/projects-6-1f883d?style=flat-square" alt="6 projects">
 </p>
 
@@ -28,7 +28,7 @@
   <tr><th align="left">Project</th><th align="left">Area</th><th>Merged</th><th>In review</th></tr>
   <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React Native</b></td><td>VirtualizedList ref callbacks · FlatList viewability</td><td align="center"><a href="https://github.com/react/react-native/pull/60247">#60247</a></td><td align="center"><a href="https://github.com/react/react-native/pull/60506">#60506</a></td></tr>
   <tr><td><img src="https://github.com/react.png?size=40" width="20" height="20" align="center">&nbsp; <b>React</b></td><td>Scheduler reentrancy</td><td align="center">–</td><td align="center"><a href="https://github.com/react/react/pull/38366">#38366</a></td></tr>
-  <tr><td><img src="https://github.com/feast-dev.png?size=40" width="20" height="20" align="center">&nbsp; <b>Feast</b></td><td>Online store stale writes · Go server CVEs</td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7247">#7247</a> <a href="https://github.com/feast-dev/feast/pull/7277">#7277</a> <a href="https://github.com/feast-dev/feast/pull/7284">#7284</a></td><td align="center">–</td></tr>
+  <tr><td><img src="https://github.com/feast-dev.png?size=40" width="20" height="20" align="center">&nbsp; <b>Feast</b></td><td>Online store stale writes and reconnects · Go server CVEs</td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7247">#7247</a> <a href="https://github.com/feast-dev/feast/pull/7277">#7277</a> <a href="https://github.com/feast-dev/feast/pull/7284">#7284</a></td><td align="center"><a href="https://github.com/feast-dev/feast/pull/7314">#7314</a> <a href="https://github.com/feast-dev/feast/pull/7315">#7315</a> <a href="https://github.com/feast-dev/feast/pull/7316">#7316</a></td></tr>
   <tr><td><img src="https://github.com/redis.png?size=40" width="20" height="20" align="center">&nbsp; <b>go-redis</b></td><td>Hash field expiration commands · test suite</td><td align="center"><a href="https://github.com/redis/go-redis/pull/4465">#4465</a> <a href="https://github.com/redis/go-redis/pull/4480">#4480</a></td><td align="center"><a href="https://github.com/redis/go-redis/pull/4491">#4491</a></td></tr>
   <tr><td><img src="https://github.com/apache.png?size=40" width="20" height="20" align="center">&nbsp; <b>Apache Airflow</b></td><td>Task SDK default_args copying</td><td align="center">–</td><td align="center"><a href="https://github.com/apache/airflow/pull/78072">#78072</a></td></tr>
   <tr><td><img src="https://github.com/JdeRobot.png?size=40" width="20" height="20" align="center">&nbsp; <b>JdeRobot</b></td><td>Robotics Academy exercises</td><td align="center"><a href="https://github.com/JdeRobot/RoboticsAcademy/pull/4143">#4143</a></td><td align="center">–</td></tr>
