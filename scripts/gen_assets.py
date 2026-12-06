@@ -1,0 +1,174 @@
+"""Generate the cartoon-style profile SVGs (header + project cards), light and dark."""
+import base64
+import io
+import math
+import sys
+
+from PIL import Image, ImageFont
+
+OUT = sys.argv[1]
+AVATAR = sys.argv[2]
+
+FONT = "ui-rounded,'SF Pro Rounded','Segoe UI',-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif"
+_measure = ImageFont.truetype("DejaVuSans-Bold.ttf", 100)
+
+
+def tw(text, size):
+    # DejaVu Bold runs wider than the system fonts GitHub viewers get, so scale down a bit.
+    return _measure.getlength(text) * size / 100 * 0.9
+
+
+INK = "#0b0c0e"
+NAVY = "#0a2f6e"
+NAVY_HI = "#1d4ea8"
+GLOW = "#3aa6ec"
+SKIN = "#e8c38f"
+GRAY = "#5f5e59"
+
+THEMES = {
+    "dark": dict(
+        bg=GRAY, card=NAVY, title="#f6ead6", name="#f6ead6", body="#d6deea", sub="#efe4d2",
+        chip=NAVY, chip_text="#f6ead6", shadow=INK, outline=INK, muted="#d9d2c5",
+        orbit="#efe4d2", name_shadow=NAVY, pill_tag=GLOW, pill_tag_text=INK,
+        tech=GRAY, tech_text="#f6ead6",
+    ),
+    "light": dict(
+        bg="#f1e6d3", card="#fbf6ec", title=NAVY, name=NAVY_HI, body="#3a3b40", sub="#3a3b40",
+        chip="#fbf6ec", chip_text=NAVY, shadow=INK, outline=INK, muted="#55565c",
+        orbit=GRAY, name_shadow=GLOW, pill_tag=GLOW, pill_tag_text=INK,
+        tech=SKIN, tech_text=INK,
+    ),
+}
+
+
+def pill(x, y, text, size, fill, color, t, h=None, pad=16, shadow=3, weight=700):
+    h = h or round(size * 2)
+    w = round(tw(text, size) + pad * 2)
+    r = h / 2
+    return (
+        f'<rect x="{x + shadow}" y="{y + shadow}" width="{w}" height="{h}" rx="{r}" fill="{t["shadow"]}"/>'
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" stroke="{t["outline"]}" stroke-width="2.5"/>'
+        f'<text x="{x + w / 2:.1f}" y="{y + h / 2 + size * 0.36:.1f}" text-anchor="middle" font-size="{size}" '
+        f'font-weight="{weight}" fill="{color}">{text}</text>',
+        w,
+    )
+
+
+def avatar_data():
+    im = Image.open(AVATAR).convert("RGB").resize((240, 240), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=88)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def header(t, merged):
+    W, H = 1200, 300
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(
+        '<defs><clipPath id="av"><circle cx="985" cy="150" r="78"/></clipPath>'
+        f'<radialGradient id="glow"><stop offset="0.6" stop-color="{GLOW}" stop-opacity="0.55"/>'
+        f'<stop offset="1" stop-color="{GLOW}" stop-opacity="0"/></radialGradient></defs>'
+    )
+    # card with a hard offset shadow
+    s.append(f'<rect x="12" y="12" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="3" y="3" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["bg"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    # name with a cartoon outline and a coloured drop
+    s.append(f'<text x="67" y="113" font-size="60" font-weight="800" fill="{t["name_shadow"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
+    s.append(f'<text x="62" y="108" font-size="60" font-weight="800" fill="{t["name"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
+    s.append(f'<text x="64" y="154" font-size="22" font-weight="600" fill="{t["sub"]}">AI agents  ·  LLM evaluation  ·  ML systems</text>')
+    x = 64
+    for text, fill, color in [
+        ("CS @ BITS Pilani", t["chip"], t["chip_text"]),
+        ("Meta PyTorch OpenEnv finalist", GLOW, INK),
+        (f"{merged} merged OSS PRs", SKIN, INK),
+    ]:
+        p, w = pill(x, 182, text, 16, fill, color, t, h=36)
+        s.append(p)
+        x += w + 14
+    s.append(f'<text x="64" y="260" font-size="17" font-style="italic" font-weight="500" fill="{t["muted"]}">How do we know an AI system is actually reliable, and not just lucky?</text>')
+
+    # avatar inside a glowing headphone-style ring, with the agent loop around it
+    cx, cy, R = 985, 150, 112
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t["orbit"]}" stroke-width="2.5" stroke-dasharray="7 8" opacity="0.8"/>')
+    for deg in (45, 135, 225, 315):
+        a = math.radians(deg)
+        px, py = cx + R * math.cos(a), cy + R * math.sin(a)
+        # clockwise tangent in screen coords
+        dx, dy = -math.sin(a), math.cos(a)
+        nx, ny = math.cos(a), math.sin(a)
+        tip = (px + dx * 9, py + dy * 9)
+        b1 = (px - dx * 5 + nx * 7, py - dy * 5 + ny * 7)
+        b2 = (px - dx * 5 - nx * 7, py - dy * 5 - ny * 7)
+        s.append(f'<polygon points="{tip[0]:.1f},{tip[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f}" fill="{GLOW}" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="100" fill="url(#glow)"/>')
+    s.append(f'<circle cx="{cx + 6}" cy="{cy + 6}" r="88" fill="{INK}"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="88" fill="{NAVY}" stroke="{INK}" stroke-width="4"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="83" fill="none" stroke="{GLOW}" stroke-width="6"/>')
+    s.append(f'<image x="{cx - 78}" y="{cy - 78}" width="156" height="156" clip-path="url(#av)" xlink:href="data:image/jpeg;base64,{avatar_data()}"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="78" fill="none" stroke="{INK}" stroke-width="3"/>')
+    for label, (lx, ly) in {
+        "perceive": (cx, cy - R),
+        "decide": (cx + R, cy),
+        "act": (cx, cy + R),
+        "observe": (cx - R, cy),
+    }.items():
+        w = tw(label, 14) + 26
+        p, _ = pill(round(lx - w / 2), round(ly - 15), label, 14, t["chip"], t["chip_text"], t, h=30, pad=13)
+        s.append(p)
+    s.append("</svg>")
+    return "".join(s)
+
+
+CARDS = {
+    "openenv": dict(
+        title="Email Triage Eval Env", tag="Hackathon finalist",
+        lines=["Stateful benchmark for LLM agents: SLA deadlines,", "prompt-injection traps, Brier-score calibration,", "multi-seed evaluation."],
+        tech=["Python", "OpenEnv", "Docker", "HF Spaces"],
+    ),
+    "agent": dict(
+        title="Website Automation Agent", tag="LLM agent",
+        lines=["Browser agent running a perceive, decide, act,", "observe loop. No hard-coded selectors, swappable", "LLM backends, full trace of every run."],
+        tech=["TypeScript", "Playwright", "Gemini", "Groq"],
+    ),
+    "rag": dict(
+        title="NotebookRAG", tag="Live demo",
+        lines=["Ask questions about your PDFs. Every answer", "links back to the exact source passage", "it came from."],
+        tech=["Next.js", "OpenAI", "Qdrant", "RAG"],
+    ),
+    "helpdesk": dict(
+        title="HelpDesk", tag="DevSecOps",
+        lines=["Support-ticketing app shipped through a full", "DevSecOps pipeline: CI, security scans, GitOps", "to AWS EKS, monitoring."],
+        tech=["FastAPI", "Terraform", "Argo CD", "AWS EKS"],
+    ),
+}
+
+
+def card(t, c):
+    W, H = 600, 240
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">']
+    s.append(f'<rect x="10" y="10" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="2" y="2" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    # headphone-ring accent: two glowing rings
+    s.append(f'<circle cx="40" cy="44" r="13" fill="{NAVY}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<circle cx="40" cy="44" r="8" fill="none" stroke="{GLOW}" stroke-width="3.5"/>')
+    s.append(f'<text x="64" y="53" font-size="23" font-weight="800" fill="{t["title"]}">{c["title"]}</text>')
+    tag_w = tw(c["tag"], 13) + 28
+    p, _ = pill(round(W - 30 - tag_w), 28, c["tag"], 13, t["pill_tag"], t["pill_tag_text"], t, h=28, pad=14, shadow=3, weight=800)
+    s.append(f'<g transform="rotate(-3 {W - 30 - tag_w / 2:.0f} 42)">{p}</g>')
+    for i, line in enumerate(c["lines"]):
+        s.append(f'<text x="28" y="{98 + i * 26}" font-size="17" font-weight="500" fill="{t["body"]}">{line}</text>')
+    x = 28
+    for tech in c["tech"]:
+        p, w = pill(x, 174, tech, 14.5, t["tech"], t["tech_text"], t, h=32, pad=14)
+        s.append(p)
+        x += w + 11
+    s.append("</svg>")
+    return "".join(s)
+
+
+merged = int(sys.argv[3])
+for mode, t in THEMES.items():
+    open(f"{OUT}/header-{mode}.svg", "w").write(header(t, merged))
+    for key, c in CARDS.items():
+        open(f"{OUT}/card-{key}-{mode}.svg", "w").write(card(t, c))
+print("written")

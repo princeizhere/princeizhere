@@ -19,9 +19,9 @@
 ### Open source
 
 <p align="center">
-  <img src="https://img.shields.io/badge/merged_PRs-7-8250df?style=flat-square" alt="7 merged PRs">
-  <img src="https://img.shields.io/badge/in_review-7-6e7781?style=flat-square" alt="7 in review">
-  <img src="https://img.shields.io/badge/projects-6-1f883d?style=flat-square" alt="6 projects">
+  <img src="https://img.shields.io/badge/merged_PRs-7-1d4ea8?style=flat-square" alt="7 merged PRs">
+  <img src="https://img.shields.io/badge/in_review-7-5f5e59?style=flat-square" alt="7 in review">
+  <img src="https://img.shields.io/badge/projects-6-3aa6ec?style=flat-square" alt="6 projects">
 </p>
 
 <table>
@@ -48,8 +48,8 @@
 ### Get in touch
 
 <p align="center">
-  <a href="mailto:princekumar05.work@gmail.com"><img src="https://img.shields.io/badge/Email-princekumar05.work-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
-  <a href="https://www.linkedin.com/in/princeizhere/"><img src="https://img.shields.io/badge/LinkedIn-princeizhere-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="mailto:princekumar05.work@gmail.com"><img src="https://img.shields.io/badge/Email-princekumar05.work-0a2f6e?style=for-the-badge&logo=gmail&logoColor=white" alt="Email"></a>
+  <a href="https://www.linkedin.com/in/princeizhere/"><img src="https://img.shields.io/badge/LinkedIn-princeizhere-1d4ea8?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
 </p>
 
 <p align="center"><sub>Open to research internships and collaborations on AI evaluation and ML systems.</sub></p>
