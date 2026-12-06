@@ -77,19 +77,37 @@ def header(t, merged):
     s.append(f'<rect x="12" y="12" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["shadow"]}"/>')
     s.append(f'<rect x="3" y="3" width="{W - 16}" height="{H - 16}" rx="28" fill="{t["bg"]}" stroke="{t["outline"]}" stroke-width="4"/>')
     # name with a cartoon outline and a coloured drop
-    s.append(f'<text x="67" y="113" font-size="60" font-weight="800" fill="{t["name_shadow"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
-    s.append(f'<text x="62" y="108" font-size="60" font-weight="800" fill="{t["name"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
-    s.append(f'<text x="64" y="154" font-size="22" font-weight="600" fill="{t["sub"]}">AI agents  ·  LLM evaluation  ·  ML systems</text>')
+    s.append(f'<text x="67" y="101" font-size="60" font-weight="800" fill="{t["name_shadow"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
+    s.append(f'<text x="62" y="96" font-size="60" font-weight="800" fill="{t["name"]}" stroke="{INK}" stroke-width="4" stroke-linejoin="round" paint-order="stroke">Prince Kumar</text>')
+    # subtitle, with the ring icon from the cards between the three areas
+    x = 64
+    for i, word in enumerate(["AI agents", "LLM evaluation", "ML systems"]):
+        if i:
+            s.append(f'<circle cx="{x + 14:.1f}" cy="134" r="8" fill="{NAVY}" stroke="{INK}" stroke-width="2.5"/>')
+            s.append(f'<circle cx="{x + 14:.1f}" cy="134" r="4.2" fill="none" stroke="{GLOW}" stroke-width="2.5"/>')
+            x += 28
+        s.append(f'<text x="{x:.1f}" y="142" font-size="22" font-weight="800" fill="{t["sub"]}">{word}</text>')
+        x += tw(word, 22) + 4
     x = 64
     for text, fill, color in [
         ("CS @ BITS Pilani", t["chip"], t["chip_text"]),
         ("Meta PyTorch OpenEnv finalist", GLOW, INK),
         (f"{merged} merged OSS PRs", SKIN, INK),
     ]:
-        p, w = pill(x, 182, text, 16, fill, color, t, h=36)
+        p, w = pill(x, 168, text, 16, fill, color, t, h=36)
         s.append(p)
         x += w + 14
-    s.append(f'<text x="64" y="260" font-size="17" font-style="italic" font-weight="500" fill="{t["muted"]}">How do we know an AI system is actually reliable, and not just lucky?</text>')
+    # the question in a speech bubble whose tail points at the avatar
+    q = "How do we know an AI system is actually reliable, and not just lucky?"
+    bw, bx, by, bh = round(tw(q, 16.5) + 40), 56, 226, 40
+    tail = f"{bx + bw - 4},{by + 8} {bx + bw + 30},{by + 2} {bx + bw - 4},{by + bh - 10}"
+    tail_s = f"{bx + bw},{by + 12} {bx + bw + 34},{by + 6} {bx + bw},{by + bh - 6}"
+    s.append(f'<polygon points="{tail_s}" fill="{INK}"/>')
+    s.append(f'<rect x="{bx + 4}" y="{by + 4}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="{INK}"/>')
+    s.append(f'<polygon points="{tail}" fill="{t["card"]}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
+    s.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="{t["card"]}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<rect x="{bx + bw - 7}" y="{by + 10}" width="6" height="{bh - 21}" fill="{t["card"]}"/>')
+    s.append(f'<text x="{bx + 20}" y="{by + bh / 2 + 6}" font-size="16.5" font-style="italic" font-weight="700" fill="{t["title"]}">{q}</text>')
 
     # avatar inside a glowing headphone-style ring, with the agent loop around it
     cx, cy, R = 985, 150, 112
