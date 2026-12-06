@@ -1,14 +1,14 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg"><img src="assets/header-light.svg" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=2"><img src="assets/header-light.svg?v=2" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
 </p>
 
 ### Featured work
 
 <p align="center">
-  <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg"><img src="assets/card-openenv-light.svg" alt="Email Triage Eval Env" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg"><img src="assets/card-agent-light.svg" alt="Website Automation Agent" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg"><img src="assets/card-rag-light.svg" alt="NotebookRAG" width="49%"></picture></a>
-  <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg"><img src="assets/card-helpdesk-light.svg" alt="HelpDesk" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/-openenv_v2"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-openenv-dark.svg?v=2"><img src="assets/card-openenv-light.svg?v=2" alt="Email Triage Eval Env" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg?v=2"><img src="assets/card-agent-light.svg?v=2" alt="Website Automation Agent" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg?v=2"><img src="assets/card-rag-light.svg?v=2" alt="NotebookRAG" width="49%"></picture></a>
+  <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg?v=2"><img src="assets/card-helpdesk-light.svg?v=2" alt="HelpDesk" width="49%"></picture></a>
 </p>
 
 <p align="center">
