@@ -120,7 +120,7 @@ def project_card(t, name, area, prs, avatar):
     tag = f"{merged} merged" if merged else "in review"
     tag_w = g.tw(tag, 13) + 28
     p, _ = g.pill(round(W - 30 - tag_w), 28, tag, 13, g.GLOW if merged else t["chip"], INK if merged else t["chip_text"], t, h=28, pad=14, weight=800)
-    s.append(f'<g transform="rotate(-3 {W - 30 - tag_w / 2:.0f} 42)">{p}</g>')
+    s.append(p)
 
     for i, line in enumerate(wrap(area, 17, 540)[:2]):
         s.append(f'<text x="28" y="{104 + i * 25}" font-size="17" font-weight="500" fill="{t["body"]}">{esc(line)}</text>')

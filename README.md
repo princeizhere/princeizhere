@@ -24,12 +24,12 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=1b323fc4"><img src="assets/oss-feast-dev-feast-light.svg?v=836b6c90" alt="Feast" width="49%"></picture></a>
-  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=0f152147"><img src="assets/oss-redis-go-redis-light.svg?v=1258d6d5" alt="go-redis" width="49%"></picture></a>
-  <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4447a33b"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=1fdb77af" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
-  <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=b1d4a189"><img src="assets/oss-react-react-native-light.svg?v=45e24ee5" alt="React Native" width="49%"></picture></a>
-  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=9a28db04"><img src="assets/oss-apache-airflow-light.svg?v=dab7361a" alt="Apache Airflow" width="49%"></picture></a>
-  <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=660a8f89"><img src="assets/oss-react-react-light.svg?v=e9577b04" alt="React" width="49%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=6ed7049e"><img src="assets/oss-feast-dev-feast-light.svg?v=7ba8db81" alt="Feast" width="49%"></picture></a>
+  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=935b2b04"><img src="assets/oss-redis-go-redis-light.svg?v=0c6142a9" alt="go-redis" width="49%"></picture></a>
+  <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=fd550d85"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=4c509717" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
+  <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=4abcd241"><img src="assets/oss-react-react-native-light.svg?v=71374cae" alt="React Native" width="49%"></picture></a>
+  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=1acab35e"><img src="assets/oss-apache-airflow-light.svg?v=cc4bbf44" alt="Apache Airflow" width="49%"></picture></a>
+  <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=6a35db5d"><img src="assets/oss-react-react-light.svg?v=4ca1c89f" alt="React" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->
 
