@@ -234,6 +234,11 @@ def main():
     )
     text = open(README).read()
     text = re.sub(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
+    # GitHub caches README images by URL, so give the header a new ?v= whenever it changes
+    for mode in g.THEMES:
+        with open(os.path.join(ASSETS, f"header-{mode}.svg"), "rb") as f:
+            ver = hashlib.sha1(f.read()).hexdigest()[:8]
+        text = re.sub(rf"assets/header-{mode}\.svg\?v=[0-9a-z]+", f"assets/header-{mode}.svg?v={ver}", text)
     with open(README, "w") as f:
         f.write(text)
     # same data as JSON, read by the portfolio site (princeizhere.github.io)
