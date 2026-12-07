@@ -1,6 +1,6 @@
 {
- "merged": 7,
- "in_review": 8,
+ "merged": 10,
+ "in_review": 5,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -28,19 +28,19 @@
     {
      "number": 7314,
      "title": "fix: Don't let older writes overwrite newer rows in the SingleStore online store",
-     "merged": false,
+     "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7314"
     },
     {
      "number": 7315,
      "title": "fix: Reconnect the MySQL online store after the server drops an idle connection",
-     "merged": false,
+     "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7315"
     },
     {
      "number": 7316,
      "title": "fix: Reconnect the Postgres online store after the server drops the connection",
-     "merged": false,
+     "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7316"
     }
    ]
