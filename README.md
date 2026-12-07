@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=4"><img src="assets/header-light.svg?v=4" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=5ea50b21"><img src="assets/header-light.svg?v=37eb6f5e" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
