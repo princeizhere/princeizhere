@@ -1,6 +1,6 @@
 {
  "merged": 10,
- "in_review": 5,
+ "in_review": 6,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -42,6 +42,12 @@
      "title": "fix: Reconnect the Postgres online store after the server drops the connection",
      "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7316"
+    },
+    {
+     "number": 7326,
+     "title": "fix: Read the keys DynamoDB leaves in UnprocessedKeys instead of dropping them",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7326"
     }
    ]
   },
