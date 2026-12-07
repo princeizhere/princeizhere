@@ -102,8 +102,52 @@ def wrap(text, size, width):
     return lines + [cur] if cur else lines
 
 
-def project_card(t, name, area, prs, avatar):
-    W, H = 600, 240
+# PR pills on a project card
+PILL_SIZE, PILL_H, PILL_PAD, PILL_GAP, ROW_GAP = 14.5, 32, 14, 11, 12
+PILLS_LEFT, PILLS_WIDTH = 28, 542  # the card's inner width, right margin included
+MAX_PILL_ROWS = 3
+
+
+def pill_width(label):
+    return round(g.tw(label, PILL_SIZE) + PILL_PAD * 2)
+
+
+def pill_rows(prs):
+    """Lay the PR pills out in rows that fit the card. Past MAX_PILL_ROWS rows the
+    rest are counted in a "+N" pill at the end of the last row."""
+    rows, row, used = [], [], 0
+    for pr in prs:
+        w = pill_width(f"#{pr['number']}")
+        if row and used + w > PILLS_WIDTH:
+            rows.append(row)
+            row, used = [], 0
+        row.append(pr)
+        used += w + PILL_GAP
+    if row:
+        rows.append(row)
+    if len(rows) <= MAX_PILL_ROWS:
+        return rows, 0
+    rows = rows[:MAX_PILL_ROWS]
+    last = rows[-1]
+    hidden = len(prs) - sum(len(r) for r in rows)
+
+    def last_width():
+        labels = [f"#{pr['number']}" for pr in last] + [f"+{hidden}"]
+        return sum(pill_width(label) + PILL_GAP for label in labels) - PILL_GAP
+
+    while last_width() > PILLS_WIDTH:
+        last.pop()
+        hidden += 1
+    return rows, hidden
+
+
+def card_height(n_rows):
+    return 240 + (n_rows - 1) * (PILL_H + ROW_GAP)
+
+
+def project_card(t, name, area, prs, avatar, n_rows=1):
+    """n_rows is the most pill rows any card has, so cards shown side by side match."""
+    W, H = 600, card_height(n_rows)
     INK = g.INK
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
     s.append('<defs><clipPath id="logo"><circle cx="44" cy="46" r="17"/></clipPath></defs>')
@@ -126,23 +170,24 @@ def project_card(t, name, area, prs, avatar):
     for i, line in enumerate(wrap(area, 17, 540)[:2]):
         s.append(f'<text x="28" y="{104 + i * 25}" font-size="17" font-weight="500" fill="{t["body"]}">{esc(line)}</text>')
 
-    # one pill per PR: filled for merged, card coloured for in review
-    x, y, shown = 28, 174, 0
-    for pr in prs:
-        label = f"#{pr['number']}"
-        w = g.tw(label, 14.5) + 28 + 11
-        if x + w > W - 30:
-            rest = f"+{len(prs) - shown}"
-            p, _ = g.pill(x, y, rest, 14.5, t["chip"], t["chip_text"], t, h=32, pad=14)
+    # one pill per PR: filled for merged, card coloured for in review. The rows sit
+    # at the bottom of the card, so a card with fewer rows keeps the same layout.
+    rows, hidden = pill_rows(prs)
+    y = H - 66 - (len(rows) - 1) * (PILL_H + ROW_GAP)
+    for i, row in enumerate(rows):
+        x = PILLS_LEFT
+        for pr in row:
+            label = f"#{pr['number']}"
+            if pr["merged"]:
+                p, pw = g.pill(x, y, label, PILL_SIZE, g.SKIN, INK, t, h=PILL_H, pad=PILL_PAD, weight=800)
+            else:
+                p, pw = g.pill(x, y, label, PILL_SIZE, t["chip"], t["chip_text"], t, h=PILL_H, pad=PILL_PAD)
             s.append(p)
-            break
-        if pr["merged"]:
-            p, pw = g.pill(x, y, label, 14.5, g.SKIN, INK, t, h=32, pad=14, weight=800)
-        else:
-            p, pw = g.pill(x, y, label, 14.5, t["chip"], t["chip_text"], t, h=32, pad=14)
-        s.append(p)
-        x += pw + 11
-        shown += 1
+            x += pw + PILL_GAP
+        if hidden and i == len(rows) - 1:
+            p, _ = g.pill(x, y, f"+{hidden}", PILL_SIZE, t["chip"], t["chip_text"], t, h=PILL_H, pad=PILL_PAD)
+            s.append(p)
+        y += PILL_H + ROW_GAP
     s.append("</svg>")
     return "".join(s)
 
@@ -193,6 +238,7 @@ def main():
 
     for old in glob.glob(os.path.join(ASSETS, "oss-*.svg")):
         os.remove(old)
+    n_rows = max(len(pill_rows(repos[r])[0]) for r in order)
     avatars = {owner: avatar_b64(owner) for owner in {r.split("/")[0] for r in order}}
     for mode, t in g.THEMES.items():
         with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
@@ -201,7 +247,7 @@ def main():
             name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
             slug = repo.replace("/", "-").lower()
             with open(os.path.join(ASSETS, f"oss-{slug}-{mode}.svg"), "w") as f:
-                f.write(project_card(t, name, area, repos[repo], avatars[repo.split("/")[0]]))
+                f.write(project_card(t, name, area, repos[repo], avatars[repo.split("/")[0]], n_rows))
 
     # header pill "N merged OSS PRs": only rebuild when the number changed
     header_dark = os.path.join(ASSETS, "header-dark.svg")
