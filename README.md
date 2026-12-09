@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=5ea50b21"><img src="assets/header-light.svg?v=37eb6f5e" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=dc3c597f"><img src="assets/header-light.svg?v=92e9e01e" alt="Prince Kumar · AI agents, LLM evaluation, ML systems" width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
@@ -19,11 +19,11 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=0c49fb0b"><img src="assets/oss-stats-light.svg?v=eb1fae39" alt="10 merged PRs, 6 in review, 6 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=93428dd0"><img src="assets/oss-stats-light.svg?v=ede25c05" alt="11 merged PRs, 5 in review, 6 projects" width="100%"></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=4a281e08"><img src="assets/oss-feast-dev-feast-light.svg?v=4513434c" alt="Feast" width="49%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=10b4279c"><img src="assets/oss-feast-dev-feast-light.svg?v=e5f498c4" alt="Feast" width="49%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=6fed0b45"><img src="assets/oss-redis-go-redis-light.svg?v=a8aef187" alt="go-redis" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>

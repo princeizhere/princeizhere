@@ -1,6 +1,6 @@
 {
- "merged": 10,
- "in_review": 6,
+ "merged": 11,
+ "in_review": 5,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -46,7 +46,7 @@
     {
      "number": 7326,
      "title": "fix: Read the keys DynamoDB leaves in UnprocessedKeys instead of dropping them",
-     "merged": false,
+     "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7326"
     }
    ]
