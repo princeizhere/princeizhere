@@ -2,9 +2,9 @@ name: Update open source section
 
 on:
   schedule:
-    # GitHub skips scheduled runs now and then, so run often: a missed run is
-    # picked up by the next one half an hour later
-    - cron: "17,47 * * * *"
+    # GitHub skips scheduled runs now and then, so a missed run is picked up
+    # by the next one six hours later
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
