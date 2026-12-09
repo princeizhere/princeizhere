@@ -42,16 +42,6 @@
   <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
 </p>
 
-<details>
-<summary>Project details (text version)</summary>
-
-- **[Email Triage Eval Env](https://github.com/princeizhere/-openenv_v2)**: stateful benchmark for LLM agents (SLA deadlines, prompt-injection traps, Brier-score calibration, multi-seed evaluation). Hackathon finalist. Python, OpenEnv, Docker, Hugging Face Spaces.
-- **[Website Automation Agent](https://github.com/princeizhere/Website_Automation_Agent)**: browser agent using a perceive, decide, act, observe loop with no hard-coded selectors and a full trace of every run. TypeScript, Playwright, Gemini, Groq.
-- **[NotebookRAG](https://github.com/princeizhere/NoteBookLM_RAG)** ([live demo](https://note-book-llm-rag-tau.vercel.app)): question answering over PDFs, with each answer linked to its source passage. Next.js, OpenAI, Qdrant.
-- **[HelpDesk](https://github.com/princeizhere/Helpdesk)**: support-ticketing app with a DevSecOps pipeline (CI, security scans, GitOps to AWS EKS, monitoring). FastAPI, Terraform, Argo CD.
-
-</details>
-
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-toolbox-dark.svg?v=62d255fa"><img src="assets/heading-toolbox-light.svg?v=766a49c1" alt="Toolbox" width="100%"></picture></p>
 
 <p align="center">
