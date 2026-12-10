@@ -1,6 +1,6 @@
 {
  "merged": 11,
- "in_review": 5,
+ "in_review": 6,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -48,6 +48,12 @@
      "title": "fix: Read the keys DynamoDB leaves in UnprocessedKeys instead of dropping them",
      "merged": true,
      "url": "https://github.com/feast-dev/feast/pull/7326"
+    },
+    {
+     "number": 7344,
+     "title": "fix: Accept string and object entity_df timestamps in the file offline store",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7344"
     }
    ]
   },
