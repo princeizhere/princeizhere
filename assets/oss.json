@@ -5,7 +5,7 @@
   {
    "repo": "feast-dev/feast",
    "name": "Feast",
-   "area": "Online store stale writes and reconnects \u00b7 Go server CVEs",
+   "area": "Online stores: stale writes, reconnects, DynamoDB retries \u00b7 Dask timestamps \u00b7 Go server CVEs",
    "prs": [
     {
      "number": 7247,
@@ -123,7 +123,7 @@
   {
    "repo": "apache/airflow",
    "name": "Apache Airflow",
-   "area": "Task SDK default_args copying",
+   "area": "Task SDK: executor_config copying \u00b7 partial() depends_on_past",
    "prs": [
     {
      "number": 78072,
@@ -141,8 +141,8 @@
   },
   {
    "repo": "jaegertracing/jaeger",
-   "name": "jaeger",
-   "area": "chore(lint): Enable revive var-naming rule",
+   "name": "Jaeger",
+   "area": "Lint: revive var-naming rule",
    "prs": [
     {
      "number": 10427,
@@ -155,7 +155,7 @@
   {
    "repo": "JdeRobot/PerceptionMetrics",
    "name": "PerceptionMetrics",
-   "area": "Leave out unmapped classes in detection evaluation instead of counting them as class 0",
+   "area": "Detection evaluation: unmapped classes",
    "prs": [
     {
      "number": 722,

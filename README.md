@@ -14,13 +14,13 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=f9b0def2"><img src="assets/oss-feast-dev-feast-light.svg?v=4c3558f5" alt="Feast" width="49%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=e90368e1"><img src="assets/oss-feast-dev-feast-light.svg?v=09257470" alt="Feast" width="49%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=6fed0b45"><img src="assets/oss-redis-go-redis-light.svg?v=a8aef187" alt="go-redis" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>
-  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=99f6f044"><img src="assets/oss-apache-airflow-light.svg?v=1ca94c96" alt="Apache Airflow" width="49%"></picture></a>
-  <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=585c945c"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=4e38228b" alt="jaeger" width="49%"></picture></a>
-  <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-perceptionmetrics-dark.svg?v=ea1bf81f"><img src="assets/oss-jderobot-perceptionmetrics-light.svg?v=c3e95bf4" alt="PerceptionMetrics" width="49%"></picture></a>
+  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=bbeb7956"><img src="assets/oss-apache-airflow-light.svg?v=cdcf48c7" alt="Apache Airflow" width="49%"></picture></a>
+  <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=da3ed54b"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=af9f12f6" alt="Jaeger" width="49%"></picture></a>
+  <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-perceptionmetrics-dark.svg?v=aef598cc"><img src="assets/oss-jderobot-perceptionmetrics-light.svg?v=85427240" alt="PerceptionMetrics" width="49%"></picture></a>
   <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=e08d9807"><img src="assets/oss-react-react-light.svg?v=7cf6b36d" alt="React" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->
@@ -28,8 +28,7 @@
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-bugs-dark.svg?v=750d6267"><img src="assets/label-bugs-light.svg?v=173ed483" alt="Also reported bugs in"></picture>&nbsp;
   <a href="https://github.com/feast-dev/feast/issues/7350"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-feast-dark.svg?v=e04e1727"><img src="assets/btn-bug-feast-light.svg?v=e04e1727" alt="Feast #7350"></picture></a>&nbsp;
-  <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-perceptionmetrics-dark.svg?v=3a1fe8f8"><img src="assets/btn-bug-perceptionmetrics-light.svg?v=3a1fe8f8" alt="JdeRobot PerceptionMetrics #696"></picture></a>&nbsp;
-  <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-ram-dark.svg?v=2a663f0d"><img src="assets/btn-bug-ram-light.svg?v=2a663f0d" alt="JdeRobot RoboticsApplicationManager #310"></picture></a>
+  <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-perceptionmetrics-dark.svg?v=3a1fe8f8"><img src="assets/btn-bug-perceptionmetrics-light.svg?v=3a1fe8f8" alt="JdeRobot PerceptionMetrics #696"></picture></a>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
