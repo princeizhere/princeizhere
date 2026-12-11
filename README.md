@@ -10,7 +10,7 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=f6518f4c"><img src="assets/oss-stats-light.svg?v=0341ff63" alt="11 merged PRs, 6 in review, 6 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=cf5b2a23"><img src="assets/oss-stats-light.svg?v=5a8cd970" alt="11 merged PRs, 7 in review, 7 projects" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -19,6 +19,7 @@
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>
   <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=079d3c2d"><img src="assets/oss-apache-airflow-light.svg?v=a75a9e95" alt="Apache Airflow" width="49%"></picture></a>
+  <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=585c945c"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=4e38228b" alt="jaeger" width="49%"></picture></a>
   <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=e08d9807"><img src="assets/oss-react-react-light.svg?v=7cf6b36d" alt="React" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->
