@@ -1,6 +1,6 @@
 {
  "merged": 11,
- "in_review": 7,
+ "in_review": 9,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -130,6 +130,12 @@
      "title": "Copy executor_config per task when inherited from default_args",
      "merged": false,
      "url": "https://github.com/apache/airflow/pull/78072"
+    },
+    {
+     "number": 78673,
+     "title": "Set depends_on_past when a partial() operator has wait_for_downstream",
+     "merged": false,
+     "url": "https://github.com/apache/airflow/pull/78673"
     }
    ]
   },
@@ -143,6 +149,19 @@
      "title": "chore(lint): Enable revive var-naming rule",
      "merged": false,
      "url": "https://github.com/jaegertracing/jaeger/pull/10427"
+    }
+   ]
+  },
+  {
+   "repo": "JdeRobot/PerceptionMetrics",
+   "name": "PerceptionMetrics",
+   "area": "Leave out unmapped classes in detection evaluation instead of counting them as class 0",
+   "prs": [
+    {
+     "number": 722,
+     "title": "Leave out unmapped classes in detection evaluation instead of counting them as class 0",
+     "merged": false,
+     "url": "https://github.com/JdeRobot/PerceptionMetrics/pull/722"
     }
    ]
   },
