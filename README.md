@@ -27,6 +27,7 @@
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-bugs-dark.svg?v=750d6267"><img src="assets/label-bugs-light.svg?v=173ed483" alt="Also reported bugs in"></picture>&nbsp;
+  <a href="https://github.com/feast-dev/feast/issues/7350"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-feast-dark.svg?v=e04e1727"><img src="assets/btn-bug-feast-light.svg?v=e04e1727" alt="Feast #7350"></picture></a>&nbsp;
   <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-perceptionmetrics-dark.svg?v=3a1fe8f8"><img src="assets/btn-bug-perceptionmetrics-light.svg?v=3a1fe8f8" alt="JdeRobot PerceptionMetrics #696"></picture></a>&nbsp;
   <a href="https://github.com/JdeRobot/RoboticsApplicationManager/issues/310"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-ram-dark.svg?v=2a663f0d"><img src="assets/btn-bug-ram-light.svg?v=2a663f0d" alt="JdeRobot RoboticsApplicationManager #310"></picture></a>
 </p>

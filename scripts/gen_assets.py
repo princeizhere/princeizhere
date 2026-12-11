@@ -302,6 +302,7 @@ EXTRAS = {
     "label-bugs": lambda t: button(t, "Also reported bugs in", "muted", arrow=False, ring=False, size=14),
     "btn-bug-perceptionmetrics": lambda t: button(t, "PerceptionMetrics #696", "navy", ring=False, size=14),
     "btn-bug-ram": lambda t: button(t, "RoboticsApplicationManager #310", "navy", ring=False, size=14),
+    "btn-bug-feast": lambda t: button(t, "Feast #7350", "navy", ring=False, size=14),
     "heading-featured": lambda t: heading(t, "Featured work"),
     "heading-oss": lambda t: heading(t, "Open source"),
     "heading-toolbox": lambda t: heading(t, "Toolbox"),
