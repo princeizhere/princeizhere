@@ -10,7 +10,7 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=2685034a"><img src="assets/oss-stats-light.svg?v=cbc9699c" alt="11 merged PRs, 9 in review, 8 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=6426fe4d"><img src="assets/oss-stats-light.svg?v=600718de" alt="11 merged PRs, 10 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -21,6 +21,7 @@
   <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=bbeb7956"><img src="assets/oss-apache-airflow-light.svg?v=cdcf48c7" alt="Apache Airflow" width="49%"></picture></a>
   <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=da3ed54b"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=af9f12f6" alt="Jaeger" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-perceptionmetrics-dark.svg?v=aef598cc"><img src="assets/oss-jderobot-perceptionmetrics-light.svg?v=85427240" alt="PerceptionMetrics" width="49%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=eb2286d5"><img src="assets/oss-qdrant-go-client-light.svg?v=7b625c3f" alt="go-client" width="49%"></picture></a>
   <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=e08d9807"><img src="assets/oss-react-react-light.svg?v=7cf6b36d" alt="React" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->

@@ -1,6 +1,6 @@
 {
  "merged": 11,
- "in_review": 9,
+ "in_review": 10,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -162,6 +162,19 @@
      "title": "Leave out unmapped classes in detection evaluation instead of counting them as class 0",
      "merged": false,
      "url": "https://github.com/JdeRobot/PerceptionMetrics/pull/722"
+    }
+   ]
+  },
+  {
+   "repo": "qdrant/go-client",
+   "name": "go-client",
+   "area": "fix: return the error when retry backoff runs past the context deadline",
+   "prs": [
+    {
+     "number": 200,
+     "title": "fix: return the error when retry backoff runs past the context deadline",
+     "merged": false,
+     "url": "https://github.com/qdrant/go-client/pull/200"
     }
    ]
   },
