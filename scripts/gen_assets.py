@@ -107,11 +107,15 @@ def header(t, merged):
     s.append(f'<polygon points="{tail}" fill="{t["card"]}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>')
     s.append(f'<rect x="{bx}" y="{by}" width="{bw}" height="{bh}" rx="{bh / 2}" fill="{t["card"]}" stroke="{INK}" stroke-width="3"/>')
     s.append(f'<rect x="{bx + bw - 7}" y="{by + 10}" width="6" height="{bh - 21}" fill="{t["card"]}"/>')
-    s.append(f'<text x="{bx + 20}" y="{by + bh / 2 + 6}" font-size="16.5" font-style="italic" font-weight="700" fill="{t["title"]}">{q}</text>')
+    # typed out, held, then typed again (SMIL, so it plays inside an <img>; without SMIL the full text shows)
+    s.append(f'<clipPath id="type"><rect x="{bx + 12}" y="{by}" width="{bw - 16}" height="{bh}">'
+             f'<animate attributeName="width" values="0;{bw - 16};{bw - 16};0" keyTimes="0;0.35;0.92;1" dur="9s" repeatCount="indefinite"/></rect></clipPath>')
+    s.append(f'<text x="{bx + 20}" y="{by + bh / 2 + 6}" font-size="16.5" font-style="italic" font-weight="700" fill="{t["title"]}" clip-path="url(#type)">{q}</text>')
 
     # avatar inside a glowing headphone-style ring, with the agent loop around it
     cx, cy, R = 985, 150, 112
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t["orbit"]}" stroke-width="2.5" stroke-dasharray="7 8" opacity="0.8"/>')
+    s.append(f'<g><circle cx="{cx}" cy="{cy}" r="{R}" fill="none" stroke="{t["orbit"]}" stroke-width="2.5" stroke-dasharray="7 8" opacity="0.8"/>'
+             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="40s" repeatCount="indefinite"/></g>')
     for deg in (45, 135, 225, 315):
         a = math.radians(deg)
         px, py = cx + R * math.cos(a), cy + R * math.sin(a)
@@ -122,12 +126,16 @@ def header(t, merged):
         b1 = (px - dx * 5 + nx * 7, py - dy * 5 + ny * 7)
         b2 = (px - dx * 5 - nx * 7, py - dy * 5 - ny * 7)
         s.append(f'<polygon points="{tip[0]:.1f},{tip[1]:.1f} {b1[0]:.1f},{b1[1]:.1f} {b2[0]:.1f},{b2[1]:.1f}" fill="{GLOW}" stroke="{INK}" stroke-width="1.5" stroke-linejoin="round"/>')
-    s.append(f'<circle cx="{cx}" cy="{cy}" r="100" fill="url(#glow)"/>')
+    s.append(f'<circle cx="{cx}" cy="{cy}" r="100" fill="url(#glow)"><animate attributeName="r" values="96;108;96" dur="3.5s" repeatCount="indefinite"/></circle>')
     s.append(f'<circle cx="{cx + 6}" cy="{cy + 6}" r="88" fill="{INK}"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="88" fill="{NAVY}" stroke="{INK}" stroke-width="4"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="83" fill="none" stroke="{GLOW}" stroke-width="6"/>')
     s.append(f'<image x="{cx - 78}" y="{cy - 78}" width="156" height="156" clip-path="url(#av)" xlink:href="data:image/jpeg;base64,{avatar_data()}"/>')
     s.append(f'<circle cx="{cx}" cy="{cy}" r="78" fill="none" stroke="{INK}" stroke-width="3"/>')
+    # a comet runs the loop once every 8 s and each step lights up as it passes
+    s.append(f'<g><circle cx="{cx}" cy="{cy - R}" r="13" fill="{GLOW}" opacity="0.35"/>'
+             f'<circle cx="{cx}" cy="{cy - R}" r="7" fill="{GLOW}" stroke="{INK}" stroke-width="2.5"/>'
+             f'<animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="8s" repeatCount="indefinite"/></g>')
     for label, (lx, ly) in {
         "perceive": (cx, cy - R),
         "decide": (cx + R, cy),
@@ -137,6 +145,16 @@ def header(t, merged):
         w = tw(label, 14) + 26
         p, _ = pill(round(lx - w / 2), round(ly - 15), label, 14, t["chip"], t["chip_text"], t, h=30, pad=13)
         s.append(p)
+    for i, (label, (lx, ly)) in enumerate({
+        "perceive": (cx, cy - R),
+        "decide": (cx + R, cy),
+        "act": (cx, cy + R),
+        "observe": (cx - R, cy),
+    }.items()):
+        w = tw(label, 14) + 26
+        p, _ = pill(round(lx - w / 2), round(ly - 15), label, 14, GLOW, INK, t, h=30, pad=13)
+        s.append(f'<g opacity="0">{p}<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;0.03;0.2;0.25;1" '
+                 f'dur="8s" begin="{i * 2 - 0.15:.2f}s" repeatCount="indefinite"/></g>')
     s.append("</svg>")
     return "".join(s)
 
@@ -307,6 +325,7 @@ EXTRAS = {
     "heading-oss": lambda t: heading(t, "Open source"),
     "heading-toolbox": lambda t: heading(t, "Toolbox"),
     "heading-contact": lambda t: heading(t, "Get in touch"),
+    "heading-activity": lambda t: heading(t, "Activity"),
     "banner-open-to": lambda t: banner(t, "Open to research internships and collaborations on AI evaluation and ML systems."),
 }
 

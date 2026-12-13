@@ -208,7 +208,13 @@ def stats_card(t, merged, review, projects):
         (projects, "projects", g.GLOW, INK),
     ]:
         p, w = g.pill(x, 28, f"{num}  {label}", 20, fill, color, t, h=46, pad=22, weight=800)
-        s.append(p)
+        # pop in one after another (SMIL; without it the pills simply show)
+        i = len([c for c in s if c.startswith("<g data-pop")])
+        a, b = i * 0.18, i * 0.18 + 0.45
+        T = 1.0
+        s.append(f'<g data-pop="{i}">{p}'
+                 f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;{a / T:.2f};{b / T:.2f}" dur="{T}s" fill="freeze"/>'
+                 f'<animateTransform attributeName="transform" type="translate" values="0 14;0 14;0 0" keyTimes="0;{a / T:.2f};{b / T:.2f}" dur="{T}s" fill="freeze"/></g>')
         x += w + 20
     # key for the PR pills on the project cards
     review_w = g.tw("in review", 14.5) + 28

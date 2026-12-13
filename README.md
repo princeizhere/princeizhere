@@ -1,12 +1,12 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=b0cc2ba2"><img src="assets/header-light.svg?v=b138cebb" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=77c10db3"><img src="assets/header-light.svg?v=f69c5648" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-oss-dark.svg?v=d48b3439"><img src="assets/heading-oss-light.svg?v=1ba1cbf8" alt="Open source" width="100%"></picture></p>
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=d592e9d1"><img src="assets/oss-stats-light.svg?v=0339fedd" alt="13 merged PRs, 9 in review, 9 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=0511754e"><img src="assets/oss-stats-light.svg?v=5b4759a8" alt="13 merged PRs, 9 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -35,6 +35,12 @@
 
 <p align="center">
   <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
+</p>
+
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-activity-dark.svg"><img src="assets/heading-activity-light.svg" alt="Activity" width="100%"></picture></p>
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/princeizhere/princeizhere/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/princeizhere/princeizhere/output/snake-light.svg" alt="Contribution graph being eaten by a snake" width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-toolbox-dark.svg?v=62d255fa"><img src="assets/heading-toolbox-light.svg?v=766a49c1" alt="Toolbox" width="100%"></picture></p>
