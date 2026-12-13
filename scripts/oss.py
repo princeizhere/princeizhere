@@ -232,12 +232,19 @@ def stats_card(t, merged, review, projects):
 
 
 def picture(base, alt, width):
-    def ver(mode):
-        with open(os.path.join(ASSETS, f"{base}-{mode}.svg"), "rb") as f:
-            return hashlib.sha1(f.read()).hexdigest()[:8]
+    """GitHub's image cache ignores the query string, so each card file carries a hash
+    of its content in the name: a changed card gets a new URL and is never served stale."""
+    def hashed(mode):
+        src = os.path.join(ASSETS, f"{base}-{mode}.svg")
+        with open(src, "rb") as f:
+            h = hashlib.sha1(f.read()).hexdigest()[:8]
+        name = f"{base}-{mode}-{h}.svg"
+        os.replace(src, os.path.join(ASSETS, name))
+        return name
+    dark, light = hashed("dark"), hashed("light")
     return (
-        f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{base}-dark.svg?v={ver("dark")}">'
-        f'<img src="assets/{base}-light.svg?v={ver("light")}" alt="{alt}" width="{width}"></picture>'
+        f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{dark}">'
+        f'<img src="assets/{light}" alt="{alt}" width="{width}"></picture>'
     )
 
 
@@ -258,7 +265,7 @@ def main():
     for mode, t in g.THEMES.items():
         with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
             f.write(stats_card(t, merged, review, len(order)))
-        for repo in order:
+        for repo in shown:
             name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
             slug = repo.replace("/", "-").lower()
             with open(os.path.join(ASSETS, f"oss-{slug}-{mode}.svg"), "w") as f:

@@ -1,6 +1,6 @@
 {
  "merged": 13,
- "in_review": 9,
+ "in_review": 10,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -181,6 +181,19 @@
      "title": "Leave out unmapped classes in detection evaluation instead of counting them as class 0",
      "merged": false,
      "url": "https://github.com/JdeRobot/PerceptionMetrics/pull/722"
+    }
+   ]
+  },
+  {
+   "repo": "qdrant/rust-client",
+   "name": "rust-client",
+   "area": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
+   "prs": [
+    {
+     "number": 323,
+     "title": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
+     "merged": false,
+     "url": "https://github.com/qdrant/rust-client/pull/323"
     }
    ]
   },
