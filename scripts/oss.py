@@ -128,38 +128,39 @@ def fit(text, size, width, weight_factor=1.0):
     return text.rstrip(" ,.:;·-") + "…"
 
 
-def list_card(t, title, rows, avatars):
-    """A full-width card listing PRs or issues, one row each:
-    project logo, project name, title, and a pill on the right."""
+def list_title(t, title, count):
+    """Title line above a list of row cards: ring, title and a count pill."""
     INK = g.INK
-    W, ROW, TOP = 1200, 46, 92
-    H = TOP + ROW * len(rows) + 22
-    s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
-    s.append(f'<rect x="10" y="10" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["shadow"]}"/>')
-    s.append(f'<rect x="2" y="2" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="4"/>')
-    s.append(f'<circle cx="44" cy="46" r="13" fill="{g.NAVY}" stroke="{INK}" stroke-width="3"/>')
-    s.append(f'<circle cx="44" cy="46" r="8" fill="none" stroke="{g.GLOW}" stroke-width="3.5"/>')
-    s.append(f'<text x="70" y="54" font-size="23" font-weight="800" fill="{t["title"]}">{esc(title)}</text>')
-    tag = str(len(rows))
-    p, _ = g.pill(round(70 + g.tw(title, 23) * 1.06 + 14), 31, tag, 14, g.GLOW, INK, t, h=28, pad=12, weight=800)
+    W, H = 1200, 58
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
+    s.append(f'<circle cx="22" cy="29" r="13" fill="{g.NAVY}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<circle cx="22" cy="29" r="8" fill="none" stroke="{g.GLOW}" stroke-width="3.5"/>')
+    s.append(f'<text x="48" y="37" font-size="23" font-weight="800" fill="{t["heading_text"] if "heading_text" in t else t["title"]}">{esc(title)}</text>')
+    p, _ = g.pill(round(48 + g.tw(title, 23) * 1.06 + 14), 15, str(count), 14, g.GLOW, INK, t, h=28, pad=12, weight=800)
     s.append(p)
-    defs = []
-    for i, (owner, name, text, label, merged_style) in enumerate(rows):
-        y = TOP + i * ROW
-        cy = y + ROW / 2
-        if i:
-            s.append(f'<line x1="30" y1="{y}" x2="{W - 42}" y2="{y}" stroke="{t["body"]}" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 6"/>')
-        defs.append(f'<clipPath id="a{i}"><circle cx="46" cy="{cy}" r="12"/></clipPath>')
-        s.append(f'<circle cx="46" cy="{cy}" r="14.5" fill="{g.NAVY}" stroke="{INK}" stroke-width="2.5"/>')
-        s.append(f'<image x="34" y="{cy - 12}" width="24" height="24" clip-path="url(#a{i})" xlink:href="data:image/png;base64,{avatars[owner]}"/>')
-        s.append(f'<text x="74" y="{cy + 6}" font-size="17" font-weight="800" fill="{t["title"]}">{esc(fit(name, 17, 250, 1.08))}</text>')
-        lw = g.tw(label, 14) + 26
-        right = W - 44
-        s.append(f'<text x="330" y="{cy + 6}" font-size="16.5" font-weight="500" fill="{t["body"]}">{esc(fit(text, 16.5, right - lw - 24 - 330))}</text>')
-        fill, color = (g.SKIN, INK) if merged_style else (t["chip"], t["chip_text"])
-        p, _ = g.pill(round(right - lw), round(cy - 14), label, 14, fill, color, t, h=28, pad=13, weight=800)
-        s.append(p)
-    s.insert(1, "<defs>" + "".join(defs) + "</defs>")
+    s.append("</svg>")
+    return "".join(s)
+
+
+def row_card(t, owner, name, text, label, merged_style, avatar):
+    """One PR or issue as a slim card, so each row can carry its own link."""
+    INK = g.INK
+    W, H = 1200, 62
+    cy = 28
+    right = W - 30
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
+    s.append(f'<defs><clipPath id="a"><circle cx="36" cy="{cy}" r="12"/></clipPath></defs>')
+    s.append(f'<rect x="7" y="7" width="{W - 10}" height="{H - 10}" rx="16" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="2" y="2" width="{W - 10}" height="{H - 10}" rx="16" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="3"/>')
+    s.append(f'<circle cx="36" cy="{cy}" r="14.5" fill="{g.NAVY}" stroke="{INK}" stroke-width="2.5"/>')
+    s.append(f'<image x="24" y="{cy - 12}" width="24" height="24" clip-path="url(#a)" xlink:href="data:image/png;base64,{avatar}"/>')
+    s.append(f'<text x="64" y="{cy + 6}" font-size="17" font-weight="800" fill="{t["title"]}">{esc(fit(name, 17, 240, 1.08))}</text>')
+    lw = g.tw(label, 14) + 26
+    s.append(f'<text x="320" y="{cy + 6}" font-size="16.5" font-weight="500" fill="{t["body"]}">{esc(fit(text, 16.5, right - lw - 70 - 320))}</text>')
+    s.append(f'<text x="{right - lw - 16}" y="{cy + 6}" text-anchor="end" font-size="17" font-weight="800" fill="{g.GLOW}">↗</text>')
+    fill, color = (g.SKIN, INK) if merged_style else (t["chip"], t["chip_text"])
+    p, _ = g.pill(round(right - lw), round(cy - 14), label, 14, fill, color, t, h=28, pad=13, weight=800)
+    s.append(p)
     s.append("</svg>")
     return "".join(s)
 
@@ -329,6 +330,17 @@ def picture(base, alt, width):
     )
 
 
+def list_block(kind, title_alt, rows):
+    """README lines for a list: the title, then one linked row card per PR or issue."""
+    if not rows:
+        return []
+    out = ["", '<p align="center">', f'  {picture(f"oss-{kind}-title", title_alt, "98.6%")}']
+    for k, (owner, name, text, label, _style, url) in enumerate(rows):
+        out.append(f'  <a href="{url}">{picture(f"oss-{kind}-{k}", f"{name} {label}: {esc(text)}", "98.6%")}</a>')
+    out.append("</p>")
+    return out
+
+
 def main():
     repos = fetch_prs()
     order = sorted(repos, key=lambda r: (-sum(p["merged"] for p in repos[r]), -len(repos[r]), r.lower()))
@@ -349,17 +361,21 @@ def main():
     def name_of(repo):
         # shorter names where the full one does not fit the list's name column
         return {"JdeRobot/RoboticsAcademy": "JdeRobot"}.get(repo) or PROJECTS.get(repo, (repo.split("/")[1],))[0]
-    pr_rows = [(p["repo"].split("/")[0], name_of(p["repo"]), clean_title(p["title"]), f"#{p['number']}", False) for p in open_prs]
-    issue_rows = [(i["repo"].split("/")[0], name_of(i["repo"]), i["title"], "fixed" if i["fixed"] else "open", i["fixed"]) for i in issues]
+    pr_rows = [(p["repo"].split("/")[0], name_of(p["repo"]), clean_title(p["title"]), f"#{p['number']}", False,
+                f"https://github.com/{p['repo']}/pull/{p['number']}") for p in open_prs]
+    issue_rows = [(i["repo"].split("/")[0], name_of(i["repo"]), i["title"], "fixed" if i["fixed"] else "open", i["fixed"],
+                   i["url"]) for i in issues]
     for mode, t in g.THEMES.items():
         with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
             f.write(stats_card(t, merged, review, len(order)))
-        if pr_rows:
-            with open(os.path.join(ASSETS, f"oss-review-{mode}.svg"), "w") as f:
-                f.write(list_card(t, "In review", pr_rows, avatars))
-        if issue_rows:
-            with open(os.path.join(ASSETS, f"oss-issues-{mode}.svg"), "w") as f:
-                f.write(list_card(t, "Issues reported", issue_rows, avatars))
+        for kind, title, rows in (("review", "In review", pr_rows), ("issues", "Issues reported", issue_rows)):
+            if not rows:
+                continue
+            with open(os.path.join(ASSETS, f"oss-{kind}-title-{mode}.svg"), "w") as f:
+                f.write(list_title(t, title, len(rows)))
+            for k, (owner, name, text, label, style, _url) in enumerate(rows):
+                with open(os.path.join(ASSETS, f"oss-{kind}-{k}-{mode}.svg"), "w") as f:
+                    f.write(row_card(t, owner, name, text, label, style, avatars[owner]))
         for repo in shown:
             name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
             slug = repo.replace("/", "-").lower()
@@ -392,20 +408,8 @@ def main():
             '<p align="center">',
             *links,
             "</p>",
-            *([
-                "",
-                '<p align="center">',
-                f'  <a href="https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3A{USER}+-user%3A{USER}">'
-                f'{picture("oss-review", f"{len(pr_rows)} pull requests in review", "98.6%")}</a>',
-                "</p>",
-            ] if pr_rows else []),
-            *([
-                "",
-                '<p align="center">',
-                f'  <a href="https://github.com/issues?q=is%3Aissue+author%3A{USER}+-user%3A{USER}">'
-                f'{picture("oss-issues", f"{len(issue_rows)} issues reported", "98.6%")}</a>',
-                "</p>",
-            ] if issue_rows else []),
+            *list_block("review", f"In review ({len(pr_rows)})", pr_rows),
+            *list_block("issues", f"Issues reported ({len(issue_rows)})", issue_rows),
             END,
         ]
     )
