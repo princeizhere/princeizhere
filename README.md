@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-b4b85ca1.svg"><img src="assets/oss-feast-dev-feast-light-1bbb2ba1.svg" alt="Feast" width="100%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-b4b85ca1.svg"><img src="assets/oss-feast-dev-feast-light-1bbb2ba1.svg" alt="Feast" width="98.6%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark-7714dab0.svg"><img src="assets/oss-redis-go-redis-light-00ed99ec.svg" alt="go-redis" width="49%"></picture></a>
   <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-19f8e780.svg"><img src="assets/oss-qdrant-go-client-light-7825a57e.svg" alt="Qdrant Go client" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark-79c88b00.svg"><img src="assets/oss-jderobot-roboticsacademy-light-dfb0ffbb.svg" alt="JdeRobot Robotics Academy" width="49%"></picture></a>

@@ -286,7 +286,7 @@ def main():
         slug = repo.replace("/", "-").lower()
         name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
         url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
-        links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "100%" if repo == wide else "49%")}</a>')
+        links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "98.6%" if repo == wide else "49%")}</a>')
     block = "\n".join(
         [
             START,
