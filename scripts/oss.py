@@ -43,6 +43,7 @@ PROJECTS = {
     "JdeRobot/RoboticsAcademy": ("JdeRobot Robotics Academy", "Exercise cards · pause and resume"),
     "JdeRobot/PerceptionMetrics": ("PerceptionMetrics", "Detection evaluation: unmapped classes"),
     "jaegertracing/jaeger": ("Jaeger", "Lint: revive var-naming rule"),
+    "qdrant/go-client": ("Qdrant Go client", "Retry backoff errors · nil config handling"),
 }
 
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
@@ -261,12 +262,17 @@ def main():
             with open(os.path.join(ASSETS, f"header-{mode}.svg"), "w") as f:
                 f.write(g.header(t, merged))
 
-    links = []
+    # cards only for projects with a merged PR; the rest go on one line of links
+    links, pending = [], []
     for repo in order:
         slug = repo.replace("/", "-").lower()
         name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
         url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
-        links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "49%")}</a>')
+        if any(p["merged"] for p in repos[repo]):
+            links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "49%")}</a>')
+        else:
+            pending.append(f'<a href="{url}">{esc(name)}</a>')
+    review_line = ["", f'<p align="center"><sub>In review: {" · ".join(pending)}</sub></p>'] if pending else []
     block = "\n".join(
         [
             START,
@@ -277,6 +283,7 @@ def main():
             '<p align="center">',
             *links,
             "</p>",
+            *review_line,
             END,
         ]
     )

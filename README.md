@@ -2,28 +2,22 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=754fdcc0"><img src="assets/header-light.svg?v=986c8279" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
 </p>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/banner-open-to-dark.svg?v=353b0dc8"><img src="assets/banner-open-to-light.svg?v=d983447e" alt="Open to research internships and collaborations on AI evaluation and ML systems." width="100%"></picture>
-</p>
-
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-oss-dark.svg?v=d48b3439"><img src="assets/heading-oss-light.svg?v=1ba1cbf8" alt="Open source" width="100%"></picture></p>
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=e1036cd1"><img src="assets/oss-stats-light.svg?v=bb045d1b" alt="12 merged PRs, 9 in review, 9 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=1a1885e0"><img src="assets/oss-stats-light.svg?v=49ad7d87" alt="12 merged PRs, 10 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=e90368e1"><img src="assets/oss-feast-dev-feast-light.svg?v=09257470" alt="Feast" width="49%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=6fed0b45"><img src="assets/oss-redis-go-redis-light.svg?v=a8aef187" alt="go-redis" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=e3deb21c"><img src="assets/oss-qdrant-go-client-light.svg?v=abea781f" alt="Qdrant Go client" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>
-  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=9fdd47e4"><img src="assets/oss-qdrant-go-client-light.svg?v=2c92fb43" alt="go-client" width="49%"></picture></a>
-  <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=bbeb7956"><img src="assets/oss-apache-airflow-light.svg?v=cdcf48c7" alt="Apache Airflow" width="49%"></picture></a>
-  <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=da3ed54b"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=af9f12f6" alt="Jaeger" width="49%"></picture></a>
-  <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-perceptionmetrics-dark.svg?v=aef598cc"><img src="assets/oss-jderobot-perceptionmetrics-light.svg?v=85427240" alt="PerceptionMetrics" width="49%"></picture></a>
-  <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=e08d9807"><img src="assets/oss-react-react-light.svg?v=7cf6b36d" alt="React" width="49%"></picture></a>
 </p>
+
+<p align="center"><sub>In review: <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere">Apache Airflow</a> · <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere">Jaeger</a> · <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere">PerceptionMetrics</a> · <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere">React</a></sub></p>
 <!-- OSS:END -->
 
 <p align="center">

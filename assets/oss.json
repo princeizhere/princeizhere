@@ -1,6 +1,6 @@
 {
  "merged": 12,
- "in_review": 9,
+ "in_review": 10,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -102,6 +102,25 @@
    ]
   },
   {
+   "repo": "qdrant/go-client",
+   "name": "Qdrant Go client",
+   "area": "Retry backoff errors \u00b7 nil config handling",
+   "prs": [
+    {
+     "number": 200,
+     "title": "fix: return the error when retry backoff runs past the context deadline",
+     "merged": true,
+     "url": "https://github.com/qdrant/go-client/pull/200"
+    },
+    {
+     "number": 201,
+     "title": "fix: return an error instead of panicking on a nil config in serverless.NewClient",
+     "merged": false,
+     "url": "https://github.com/qdrant/go-client/pull/201"
+    }
+   ]
+  },
+  {
    "repo": "react/react-native",
    "name": "React Native",
    "area": "VirtualizedList ref callbacks \u00b7 FlatList viewability",
@@ -117,19 +136,6 @@
      "title": "fix(FlatList): don't report visible items as hidden when rows change with numColumns",
      "merged": false,
      "url": "https://github.com/react/react-native/pull/60506"
-    }
-   ]
-  },
-  {
-   "repo": "qdrant/go-client",
-   "name": "go-client",
-   "area": "fix: return the error when retry backoff runs past the context deadline",
-   "prs": [
-    {
-     "number": 200,
-     "title": "fix: return the error when retry backoff runs past the context deadline",
-     "merged": true,
-     "url": "https://github.com/qdrant/go-client/pull/200"
     }
    ]
   },
