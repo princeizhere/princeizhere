@@ -1,6 +1,6 @@
 {
- "merged": 13,
- "in_review": 10,
+ "merged": 14,
+ "in_review": 9,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -77,7 +77,7 @@
     {
      "number": 323,
      "title": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
-     "merged": false,
+     "merged": true,
      "url": "https://github.com/qdrant/rust-client/pull/323"
     }
    ]
