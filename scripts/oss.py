@@ -43,7 +43,14 @@ PROJECTS = {
     "JdeRobot/RoboticsAcademy": ("JdeRobot Robotics Academy", "Exercise cards · pause and resume"),
     "JdeRobot/PerceptionMetrics": ("PerceptionMetrics", "Detection evaluation: unmapped classes"),
     "jaegertracing/jaeger": ("Jaeger", "Lint: revive var-naming rule"),
-    "qdrant/go-client": ("Qdrant", "Retry backoff errors · nil config handling"),
+    "qdrant/go-client": ("Qdrant", "Retry backoff errors · nil config handling · HTTP/2 keep-alive"),
+    "qdrant/rust-client": ("Qdrant", ""),
+}
+
+# Issues left off the profile (closed without a fix, or not in a real project).
+EXCLUDE_ISSUES = {
+    "JdeRobot/RoboticsApplicationManager#310",
+    "Rohit-kumar-kundu421/ProjectSnu#14",
 }
 
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"
@@ -76,11 +83,85 @@ def fetch_prs():
         if it["state"] == "closed" and not merged:
             continue
         repos.setdefault(repo, []).append(
-            {"number": it["number"], "title": it["title"], "merged": merged, "created": it["created_at"]}
+            {"number": it["number"], "title": it["title"], "merged": merged, "created": it["created_at"], "repo": repo}
         )
+    # repositories with the same display name (Qdrant's Go and Rust clients) share one card
+    by_name = {}
+    for repo in sorted(repos, key=lambda r: -sum(p["merged"] for p in repos[r])):
+        name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
+        if name in by_name:
+            repos[by_name[name]] += repos.pop(repo)
+        else:
+            by_name[name] = repo
     for prs in repos.values():
         prs.sort(key=lambda p: (not p["merged"], p["number"]))
     return repos
+
+
+def fetch_issues():
+    q = urllib.parse.quote(f"is:issue author:{USER} -user:{USER}")
+    data = api(f"https://api.github.com/search/issues?q={q}&per_page=100")
+    out = []
+    for it in data["items"]:
+        repo = it["repository_url"].split("/repos/")[1]
+        if f"{repo}#{it['number']}" in EXCLUDE_ISSUES or repo in EXCLUDE:
+            continue
+        fixed = it["state"] == "closed" and it.get("state_reason") == "completed"
+        if it["state"] == "closed" and not fixed:
+            continue
+        out.append({"repo": repo, "number": it["number"], "title": it["title"], "fixed": fixed, "url": it["html_url"]})
+    out.sort(key=lambda i: (i["fixed"], -i["number"]))
+    return out
+
+
+def clean_title(title):
+    """Drop the conventional-commit prefix ("fix(x): ") and start with a capital."""
+    title = re.sub(r"^[a-z]+(\([^)]*\))?!?:\s*", "", title, flags=re.I)
+    return title[:1].upper() + title[1:]
+
+
+def fit(text, size, width, weight_factor=1.0):
+    if g.tw(text, size) * weight_factor <= width:
+        return text
+    while text and g.tw(text + "…", size) * weight_factor > width:
+        text = text[:-1]
+    return text.rstrip(" ,.:;·-") + "…"
+
+
+def list_card(t, title, rows, avatars):
+    """A full-width card listing PRs or issues, one row each:
+    project logo, project name, title, and a pill on the right."""
+    INK = g.INK
+    W, ROW, TOP = 1200, 46, 92
+    H = TOP + ROW * len(rows) + 22
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
+    s.append(f'<rect x="10" y="10" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["shadow"]}"/>')
+    s.append(f'<rect x="2" y="2" width="{W - 14}" height="{H - 14}" rx="22" fill="{t["card"]}" stroke="{t["outline"]}" stroke-width="4"/>')
+    s.append(f'<circle cx="44" cy="46" r="13" fill="{g.NAVY}" stroke="{INK}" stroke-width="3"/>')
+    s.append(f'<circle cx="44" cy="46" r="8" fill="none" stroke="{g.GLOW}" stroke-width="3.5"/>')
+    s.append(f'<text x="70" y="54" font-size="23" font-weight="800" fill="{t["title"]}">{esc(title)}</text>')
+    tag = str(len(rows))
+    p, _ = g.pill(round(70 + g.tw(title, 23) * 1.06 + 14), 31, tag, 14, g.GLOW, INK, t, h=28, pad=12, weight=800)
+    s.append(p)
+    defs = []
+    for i, (owner, name, text, label, merged_style) in enumerate(rows):
+        y = TOP + i * ROW
+        cy = y + ROW / 2
+        if i:
+            s.append(f'<line x1="30" y1="{y}" x2="{W - 42}" y2="{y}" stroke="{t["body"]}" stroke-opacity="0.18" stroke-width="1.5" stroke-dasharray="5 6"/>')
+        defs.append(f'<clipPath id="a{i}"><circle cx="46" cy="{cy}" r="12"/></clipPath>')
+        s.append(f'<circle cx="46" cy="{cy}" r="14.5" fill="{g.NAVY}" stroke="{INK}" stroke-width="2.5"/>')
+        s.append(f'<image x="34" y="{cy - 12}" width="24" height="24" clip-path="url(#a{i})" xlink:href="data:image/png;base64,{avatars[owner]}"/>')
+        s.append(f'<text x="74" y="{cy + 6}" font-size="17" font-weight="800" fill="{t["title"]}">{esc(fit(name, 17, 250, 1.08))}</text>')
+        lw = g.tw(label, 14) + 26
+        right = W - 44
+        s.append(f'<text x="330" y="{cy + 6}" font-size="16.5" font-weight="500" fill="{t["body"]}">{esc(fit(text, 16.5, right - lw - 24 - 330))}</text>')
+        fill, color = (g.SKIN, INK) if merged_style else (t["chip"], t["chip_text"])
+        p, _ = g.pill(round(right - lw), round(cy - 14), label, 14, fill, color, t, h=28, pad=13, weight=800)
+        s.append(p)
+    s.insert(1, "<defs>" + "".join(defs) + "</defs>")
+    s.append("</svg>")
+    return "".join(s)
 
 
 def avatar_b64(owner):
@@ -261,10 +342,24 @@ def main():
     shown = [r for r in order if any(p["merged"] for p in repos[r])]
     wide = shown[0] if len(shown) % 2 else None
     n_rows = max([len(pill_rows(repos[r])[0]) for r in order if r != wide] or [1])
-    avatars = {owner: avatar_b64(owner) for owner in {r.split("/")[0] for r in order}}
+    issues = fetch_issues()
+    open_prs = sorted((p for prs in repos.values() for p in prs if not p["merged"]), key=lambda p: p["created"], reverse=True)
+    owners = {r.split("/")[0] for r in order} | {i["repo"].split("/")[0] for i in issues}
+    avatars = {owner: avatar_b64(owner) for owner in owners}
+    def name_of(repo):
+        # shorter names where the full one does not fit the list's name column
+        return {"JdeRobot/RoboticsAcademy": "JdeRobot"}.get(repo) or PROJECTS.get(repo, (repo.split("/")[1],))[0]
+    pr_rows = [(p["repo"].split("/")[0], name_of(p["repo"]), clean_title(p["title"]), f"#{p['number']}", False) for p in open_prs]
+    issue_rows = [(i["repo"].split("/")[0], name_of(i["repo"]), i["title"], "fixed" if i["fixed"] else "open", i["fixed"]) for i in issues]
     for mode, t in g.THEMES.items():
         with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
             f.write(stats_card(t, merged, review, len(order)))
+        if pr_rows:
+            with open(os.path.join(ASSETS, f"oss-review-{mode}.svg"), "w") as f:
+                f.write(list_card(t, "In review", pr_rows, avatars))
+        if issue_rows:
+            with open(os.path.join(ASSETS, f"oss-issues-{mode}.svg"), "w") as f:
+                f.write(list_card(t, "Issues reported", issue_rows, avatars))
         for repo in shown:
             name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
             slug = repo.replace("/", "-").lower()
@@ -297,6 +392,20 @@ def main():
             '<p align="center">',
             *links,
             "</p>",
+            *([
+                "",
+                '<p align="center">',
+                f'  <a href="https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3A{USER}+-user%3A{USER}">'
+                f'{picture("oss-review", f"{len(pr_rows)} pull requests in review", "98.6%")}</a>',
+                "</p>",
+            ] if pr_rows else []),
+            *([
+                "",
+                '<p align="center">',
+                f'  <a href="https://github.com/issues?q=is%3Aissue+author%3A{USER}+-user%3A{USER}">'
+                f'{picture("oss-issues", f"{len(issue_rows)} issues reported", "98.6%")}</a>',
+                "</p>",
+            ] if issue_rows else []),
             END,
         ]
     )
@@ -320,11 +429,16 @@ def main():
                 "area": PROJECTS.get(repo, (None, repos[repo][-1]["title"]))[1],
                 "prs": [
                     {"number": p["number"], "title": p["title"], "merged": p["merged"],
-                     "url": f"https://github.com/{repo}/pull/{p['number']}"}
+                     "url": f"https://github.com/{p['repo']}/pull/{p['number']}"}
                     for p in repos[repo]
                 ],
             }
             for repo in order
+        ],
+        "issues": [
+            {"repo": i["repo"], "name": name_of(i["repo"]), "number": i["number"], "title": i["title"],
+             "fixed": i["fixed"], "url": i["url"]}
+            for i in issues
         ],
     }
     with open(os.path.join(ASSETS, "oss.json"), "w") as f:

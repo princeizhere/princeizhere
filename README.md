@@ -6,23 +6,25 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark-7f1363a8.svg"><img src="assets/oss-stats-light-08e8de62.svg" alt="13 merged PRs, 10 in review, 10 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark-05990c96.svg"><img src="assets/oss-stats-light-170672aa.svg" alt="13 merged PRs, 10 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-b4b85ca1.svg"><img src="assets/oss-feast-dev-feast-light-1bbb2ba1.svg" alt="Feast" width="98.6%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-2c5bf457.svg"><img src="assets/oss-qdrant-go-client-light-a1b2bb50.svg" alt="Qdrant" width="49%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark-38641ab5.svg"><img src="assets/oss-redis-go-redis-light-55d27d63.svg" alt="Redis" width="49%"></picture></a>
-  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-a496408d.svg"><img src="assets/oss-qdrant-go-client-light-66800670.svg" alt="Qdrant" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark-79c88b00.svg"><img src="assets/oss-jderobot-roboticsacademy-light-dfb0ffbb.svg" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark-cae78493.svg"><img src="assets/oss-react-react-native-light-145f7dd3.svg" alt="React Native" width="49%"></picture></a>
 </p>
-<!-- OSS:END -->
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/label-bugs-dark.svg?v=750d6267"><img src="assets/label-bugs-light.svg?v=173ed483" alt="Also reported bugs in"></picture>&nbsp;
-  <a href="https://github.com/feast-dev/feast/issues/7350"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-feast-dark.svg?v=e04e1727"><img src="assets/btn-bug-feast-light.svg?v=e04e1727" alt="Feast #7350"></picture></a>&nbsp;
-  <a href="https://github.com/JdeRobot/PerceptionMetrics/issues/696"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-bug-perceptionmetrics-dark.svg?v=3a1fe8f8"><img src="assets/btn-bug-perceptionmetrics-light.svg?v=3a1fe8f8" alt="JdeRobot PerceptionMetrics #696"></picture></a>
+  <a href="https://github.com/pulls?q=is%3Apr+is%3Aopen+author%3Aprinceizhere+-user%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-dark-b0898e45.svg"><img src="assets/oss-review-light-51e26ee6.svg" alt="10 pull requests in review" width="98.6%"></picture></a>
 </p>
+
+<p align="center">
+  <a href="https://github.com/issues?q=is%3Aissue+author%3Aprinceizhere+-user%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-issues-dark-50006d3d.svg"><img src="assets/oss-issues-light-678bd87b.svg" alt="7 issues reported" width="98.6%"></picture></a>
+</p>
+<!-- OSS:END -->
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-featured-dark.svg?v=b0b0baea"><img src="assets/heading-featured-light.svg?v=2b38c296" alt="Featured work" width="100%"></picture></p>
 

@@ -58,6 +58,31 @@
    ]
   },
   {
+   "repo": "qdrant/go-client",
+   "name": "Qdrant",
+   "area": "Retry backoff errors \u00b7 nil config handling \u00b7 HTTP/2 keep-alive",
+   "prs": [
+    {
+     "number": 200,
+     "title": "fix: return the error when retry backoff runs past the context deadline",
+     "merged": true,
+     "url": "https://github.com/qdrant/go-client/pull/200"
+    },
+    {
+     "number": 201,
+     "title": "fix: return an error instead of panicking on a nil config in serverless.NewClient",
+     "merged": true,
+     "url": "https://github.com/qdrant/go-client/pull/201"
+    },
+    {
+     "number": 323,
+     "title": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
+     "merged": false,
+     "url": "https://github.com/qdrant/rust-client/pull/323"
+    }
+   ]
+  },
+  {
    "repo": "redis/go-redis",
    "name": "Redis",
    "area": "Hash field expiration commands \u00b7 test suite",
@@ -79,25 +104,6 @@
      "title": "feat(cmd): add HGetDel/HGetEX variants that keep nil fields",
      "merged": false,
      "url": "https://github.com/redis/go-redis/pull/4491"
-    }
-   ]
-  },
-  {
-   "repo": "qdrant/go-client",
-   "name": "Qdrant",
-   "area": "Retry backoff errors \u00b7 nil config handling",
-   "prs": [
-    {
-     "number": 200,
-     "title": "fix: return the error when retry backoff runs past the context deadline",
-     "merged": true,
-     "url": "https://github.com/qdrant/go-client/pull/200"
-    },
-    {
-     "number": 201,
-     "title": "fix: return an error instead of panicking on a nil config in serverless.NewClient",
-     "merged": true,
-     "url": "https://github.com/qdrant/go-client/pull/201"
     }
    ]
   },
@@ -185,19 +191,6 @@
    ]
   },
   {
-   "repo": "qdrant/rust-client",
-   "name": "rust-client",
-   "area": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
-   "prs": [
-    {
-     "number": 323,
-     "title": "fix(channel_pool): set an HTTP/2 keep-alive interval so keep_alive_while_idle works",
-     "merged": false,
-     "url": "https://github.com/qdrant/rust-client/pull/323"
-    }
-   ]
-  },
-  {
    "repo": "react/react",
    "name": "React",
    "area": "Scheduler reentrancy",
@@ -209,6 +202,64 @@
      "url": "https://github.com/react/react/pull/38366"
     }
    ]
+  }
+ ],
+ "issues": [
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "number": 7364,
+   "title": "DynamoDB online store lets an older write overwrite a newer value",
+   "fixed": false,
+   "url": "https://github.com/feast-dev/feast/issues/7364"
+  },
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "number": 7350,
+   "title": "Integration tests haven't run on PRs or master since mid-November (pull_request_target blocked, AWS credentials invalid)",
+   "fixed": false,
+   "url": "https://github.com/feast-dev/feast/issues/7350"
+  },
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "number": 7343,
+   "title": "get_historical_features crashes on the file offline store when entity_df timestamps are strings",
+   "fixed": false,
+   "url": "https://github.com/feast-dev/feast/issues/7343"
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot",
+   "number": 4161,
+   "title": "Pressing play after pause restarts the user code instead of resuming it",
+   "fixed": false,
+   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4161"
+  },
+  {
+   "repo": "JdeRobot/PerceptionMetrics",
+   "name": "PerceptionMetrics",
+   "number": 696,
+   "title": "Detection evaluation counts classes missing from the ontology translation as class 0",
+   "fixed": false,
+   "url": "https://github.com/JdeRobot/PerceptionMetrics/issues/696"
+  },
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "number": 7325,
+   "title": "DynamoDB online store drops entities that batch_get_item returns as UnprocessedKeys",
+   "fixed": true,
+   "url": "https://github.com/feast-dev/feast/issues/7325"
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot",
+   "number": 4142,
+   "title": "Machine Vision exercise card shows the JdeRobot logo instead of its teaser image",
+   "fixed": true,
+   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4142"
   }
  ]
 }
