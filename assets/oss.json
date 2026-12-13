@@ -206,6 +206,14 @@
  ],
  "issues": [
   {
+   "repo": "run-llama/llama_index",
+   "name": "llama_index",
+   "number": 24901,
+   "title": "[Bug]: ChromaVectorStore stores `None` metadata as `\"\"`, so filters treat a null field as an empty string (differs from SimpleVectorStore)",
+   "fixed": false,
+   "url": "https://github.com/run-llama/llama_index/issues/24901"
+  },
+  {
    "repo": "feast-dev/feast",
    "name": "Feast",
    "number": 7364,
@@ -244,6 +252,22 @@
    "title": "Detection evaluation counts classes missing from the ontology translation as class 0",
    "fixed": false,
    "url": "https://github.com/JdeRobot/PerceptionMetrics/issues/696"
+  },
+  {
+   "repo": "langchain-ai/langchain-postgres",
+   "name": "langchain-postgres",
+   "number": 355,
+   "title": "`PGVector`: `$ne` drops rows whose value has a different JSON type, and `$in`/`$nin` compare text so they disagree with `$eq`",
+   "fixed": false,
+   "url": "https://github.com/langchain-ai/langchain-postgres/issues/355"
+  },
+  {
+   "repo": "langchain-ai/langchain-postgres",
+   "name": "langchain-postgres",
+   "number": 354,
+   "title": "v2 `PGVectorStore`: a numeric metadata filter raises `DataError` for the whole query if one row's value does not parse as the filter value's type",
+   "fixed": false,
+   "url": "https://github.com/langchain-ai/langchain-postgres/issues/354"
   },
   {
    "repo": "feast-dev/feast",
