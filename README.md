@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=dc3c597f"><img src="assets/header-light.svg?v=92e9e01e" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=754fdcc0"><img src="assets/header-light.svg?v=986c8279" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
 </p>
 
 <p align="center">
@@ -10,7 +10,7 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=6426fe4d"><img src="assets/oss-stats-light.svg?v=600718de" alt="11 merged PRs, 10 in review, 9 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark.svg?v=e1036cd1"><img src="assets/oss-stats-light.svg?v=bb045d1b" alt="12 merged PRs, 9 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
@@ -18,10 +18,10 @@
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=6fed0b45"><img src="assets/oss-redis-go-redis-light.svg?v=a8aef187" alt="go-redis" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=9fdd47e4"><img src="assets/oss-qdrant-go-client-light.svg?v=2c92fb43" alt="go-client" width="49%"></picture></a>
   <a href="https://github.com/apache/airflow/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-apache-airflow-dark.svg?v=bbeb7956"><img src="assets/oss-apache-airflow-light.svg?v=cdcf48c7" alt="Apache Airflow" width="49%"></picture></a>
   <a href="https://github.com/jaegertracing/jaeger/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jaegertracing-jaeger-dark.svg?v=da3ed54b"><img src="assets/oss-jaegertracing-jaeger-light.svg?v=af9f12f6" alt="Jaeger" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/PerceptionMetrics/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-perceptionmetrics-dark.svg?v=aef598cc"><img src="assets/oss-jderobot-perceptionmetrics-light.svg?v=85427240" alt="PerceptionMetrics" width="49%"></picture></a>
-  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=eb2286d5"><img src="assets/oss-qdrant-go-client-light.svg?v=7b625c3f" alt="go-client" width="49%"></picture></a>
   <a href="https://github.com/react/react/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-dark.svg?v=e08d9807"><img src="assets/oss-react-react-light.svg?v=7cf6b36d" alt="React" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->
