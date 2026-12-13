@@ -59,7 +59,7 @@
   },
   {
    "repo": "redis/go-redis",
-   "name": "go-redis",
+   "name": "Redis",
    "area": "Hash field expiration commands \u00b7 test suite",
    "prs": [
     {
@@ -84,7 +84,7 @@
   },
   {
    "repo": "qdrant/go-client",
-   "name": "Qdrant Go client",
+   "name": "Qdrant",
    "area": "Retry backoff errors \u00b7 nil config handling",
    "prs": [
     {

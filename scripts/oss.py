@@ -38,12 +38,12 @@ PROJECTS = {
     "react/react-native": ("React Native", "VirtualizedList ref callbacks · FlatList viewability"),
     "react/react": ("React", "Scheduler reentrancy"),
     "feast-dev/feast": ("Feast", "Online stores: stale writes, reconnects, DynamoDB retries · Dask timestamps · Go server CVEs"),
-    "redis/go-redis": ("go-redis", "Hash field expiration commands · test suite"),
+    "redis/go-redis": ("Redis", "Hash field expiration commands · test suite"),
     "apache/airflow": ("Apache Airflow", "Task SDK: executor_config copying · partial() depends_on_past"),
     "JdeRobot/RoboticsAcademy": ("JdeRobot Robotics Academy", "Exercise cards · pause and resume"),
     "JdeRobot/PerceptionMetrics": ("PerceptionMetrics", "Detection evaluation: unmapped classes"),
     "jaegertracing/jaeger": ("Jaeger", "Lint: revive var-naming rule"),
-    "qdrant/go-client": ("Qdrant Go client", "Retry backoff errors · nil config handling"),
+    "qdrant/go-client": ("Qdrant", "Retry backoff errors · nil config handling"),
 }
 
 START, END = "<!-- OSS:START -->", "<!-- OSS:END -->"

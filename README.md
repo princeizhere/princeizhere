@@ -1,5 +1,5 @@
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=77c10db3"><img src="assets/header-light.svg?v=f69c5648" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, go-redis and React Native." width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg?v=77c10db3"><img src="assets/header-light.svg?v=f69c5648" alt="Prince Kumar, CS student at BITS Pilani building and evaluating LLM agents and ML systems. Meta PyTorch OpenEnv hackathon finalist. Merged contributions to Feast, Redis, Qdrant and React Native." width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-oss-dark.svg?v=d48b3439"><img src="assets/heading-oss-light.svg?v=1ba1cbf8" alt="Open source" width="100%"></picture></p>
@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-b4b85ca1.svg"><img src="assets/oss-feast-dev-feast-light-1bbb2ba1.svg" alt="Feast" width="98.6%"></picture></a>
-  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark-7714dab0.svg"><img src="assets/oss-redis-go-redis-light-00ed99ec.svg" alt="go-redis" width="49%"></picture></a>
-  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-19f8e780.svg"><img src="assets/oss-qdrant-go-client-light-7825a57e.svg" alt="Qdrant Go client" width="49%"></picture></a>
+  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark-38641ab5.svg"><img src="assets/oss-redis-go-redis-light-55d27d63.svg" alt="Redis" width="49%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-a496408d.svg"><img src="assets/oss-qdrant-go-client-light-66800670.svg" alt="Qdrant" width="49%"></picture></a>
   <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark-79c88b00.svg"><img src="assets/oss-jderobot-roboticsacademy-light-dfb0ffbb.svg" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark-cae78493.svg"><img src="assets/oss-react-react-native-light-145f7dd3.svg" alt="React Native" width="49%"></picture></a>
 </p>
