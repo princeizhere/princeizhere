@@ -325,7 +325,6 @@ EXTRAS = {
     "heading-oss": lambda t: heading(t, "Open source"),
     "heading-toolbox": lambda t: heading(t, "Toolbox"),
     "heading-contact": lambda t: heading(t, "Get in touch"),
-    "heading-activity": lambda t: heading(t, "Activity"),
     "banner-open-to": lambda t: banner(t, "Open to research internships and collaborations on AI evaluation and ML systems."),
 }
 

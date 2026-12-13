@@ -10,11 +10,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=e90368e1"><img src="assets/oss-feast-dev-feast-light.svg?v=09257470" alt="Feast" width="49%"></picture></a>
-  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=6fed0b45"><img src="assets/oss-redis-go-redis-light.svg?v=a8aef187" alt="go-redis" width="49%"></picture></a>
-  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=b959d94b"><img src="assets/oss-qdrant-go-client-light.svg?v=b70197f0" alt="Qdrant Go client" width="49%"></picture></a>
-  <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=4fa68389"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=3e746b9c" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
-  <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=0d03abe6"><img src="assets/oss-react-react-native-light.svg?v=f2033b07" alt="React Native" width="49%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark.svg?v=b4b85ca1"><img src="assets/oss-feast-dev-feast-light.svg?v=1bbb2ba1" alt="Feast" width="100%"></picture></a>
+  <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark.svg?v=7714dab0"><img src="assets/oss-redis-go-redis-light.svg?v=00ed99ec" alt="go-redis" width="49%"></picture></a>
+  <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark.svg?v=19f8e780"><img src="assets/oss-qdrant-go-client-light.svg?v=7825a57e" alt="Qdrant Go client" width="49%"></picture></a>
+  <a href="https://github.com/JdeRobot/RoboticsAcademy/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-jderobot-roboticsacademy-dark.svg?v=79c88b00"><img src="assets/oss-jderobot-roboticsacademy-light.svg?v=dfb0ffbb" alt="JdeRobot Robotics Academy" width="49%"></picture></a>
+  <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark.svg?v=cae78493"><img src="assets/oss-react-react-native-light.svg?v=145f7dd3" alt="React Native" width="49%"></picture></a>
 </p>
 <!-- OSS:END -->
 
@@ -31,16 +31,6 @@
   <a href="https://github.com/princeizhere/Website_Automation_Agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-agent-dark.svg?v=3"><img src="assets/card-agent-light.svg?v=3" alt="Website Automation Agent: browser agent running a perceive, decide, act, observe loop with swappable LLM backends and full run traces. TypeScript, Playwright, Gemini, Groq." width="49%"></picture></a>
   <a href="https://github.com/princeizhere/NoteBookLM_RAG"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-rag-dark.svg?v=3"><img src="assets/card-rag-light.svg?v=3" alt="NotebookRAG: ask questions about your PDFs, with every answer linked to its exact source passage. Next.js, OpenAI, Qdrant." width="49%"></picture></a>
   <a href="https://github.com/princeizhere/Helpdesk"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/card-helpdesk-dark.svg?v=3"><img src="assets/card-helpdesk-light.svg?v=3" alt="HelpDesk: support-ticketing app shipped through a DevSecOps pipeline with CI, security scans, GitOps to AWS EKS and monitoring. FastAPI, Terraform, Argo CD." width="49%"></picture></a>
-</p>
-
-<p align="center">
-  <a href="https://note-book-llm-rag-tau.vercel.app"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/btn-notebookrag-dark.svg?v=a89bc502"><img src="assets/btn-notebookrag-light.svg?v=a89bc502" alt="Try NotebookRAG on Vercel"></picture></a>
-</p>
-
-<p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-activity-dark.svg"><img src="assets/heading-activity-light.svg" alt="Activity" width="100%"></picture></p>
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/princeizhere/princeizhere/output/snake-dark.svg"><img src="https://raw.githubusercontent.com/princeizhere/princeizhere/output/snake-light.svg" alt="Contribution graph being eaten by a snake" width="100%"></picture>
 </p>
 
 <p><picture><source media="(prefers-color-scheme: dark)" srcset="assets/heading-toolbox-dark.svg?v=62d255fa"><img src="assets/heading-toolbox-light.svg?v=766a49c1" alt="Toolbox" width="100%"></picture></p>

@@ -115,13 +115,13 @@ def pill_width(label):
     return round(g.tw(label, PILL_SIZE) + PILL_PAD * 2)
 
 
-def pill_rows(prs):
+def pill_rows(prs, width=PILLS_WIDTH):
     """Lay the PR pills out in rows that fit the card. Past MAX_PILL_ROWS rows the
     rest are counted in a "+N" pill at the end of the last row."""
     rows, row, used = [], [], 0
     for pr in prs:
         w = pill_width(f"#{pr['number']}")
-        if row and used + w > PILLS_WIDTH:
+        if row and used + w > width:
             rows.append(row)
             row, used = [], 0
         row.append(pr)
@@ -138,19 +138,21 @@ def pill_rows(prs):
         labels = [f"#{pr['number']}" for pr in last] + [f"+{hidden}"]
         return sum(pill_width(label) + PILL_GAP for label in labels) - PILL_GAP
 
-    while last_width() > PILLS_WIDTH:
+    while last_width() > width:
         last.pop()
         hidden += 1
     return rows, hidden
 
 
 def card_height(n_rows):
-    return 240 + (n_rows - 1) * (PILL_H + ROW_GAP)
+    return 206 + (n_rows - 1) * (PILL_H + ROW_GAP)
 
 
-def project_card(t, name, area, prs, avatar, n_rows=1):
-    """n_rows is the most pill rows any card has, so cards shown side by side match."""
-    W, H = 600, card_height(n_rows)
+def project_card(t, name, area, prs, avatar, n_rows=1, wide=False):
+    """n_rows is the most pill rows any card has, so cards shown side by side match.
+    A wide card spans the full row (used for the top project when the count is odd)."""
+    W, H = (1200, 206) if wide else (600, card_height(n_rows))
+    width = W - 58
     INK = g.INK
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{g.FONT}">']
     s.append('<defs><clipPath id="logo"><circle cx="44" cy="46" r="17"/></clipPath></defs>')
@@ -170,12 +172,12 @@ def project_card(t, name, area, prs, avatar, n_rows=1):
     p, _ = g.pill(round(W - 30 - tag_w), 28, tag, 13, g.GLOW if merged else t["chip"], INK if merged else t["chip_text"], t, h=28, pad=14, weight=800)
     s.append(p)
 
-    for i, line in enumerate(wrap(area, 17, 540)[:2]):
+    for i, line in enumerate(wrap(area, 17, width - 2)[:2]):
         s.append(f'<text x="28" y="{104 + i * 25}" font-size="17" font-weight="500" fill="{t["body"]}">{esc(line)}</text>')
 
     # one pill per PR: filled for merged, card coloured for in review. The rows sit
     # at the bottom of the card, so a card with fewer rows keeps the same layout.
-    rows, hidden = pill_rows(prs)
+    rows, hidden = pill_rows(prs, width)
     y = H - 66 - (len(rows) - 1) * (PILL_H + ROW_GAP)
     for i, row in enumerate(rows):
         x = PILLS_LEFT
@@ -247,7 +249,11 @@ def main():
 
     for old in glob.glob(os.path.join(ASSETS, "oss-*.svg")):
         os.remove(old)
-    n_rows = max(len(pill_rows(repos[r])[0]) for r in order)
+    # cards only for projects with a merged PR (the stats card still counts PRs in review);
+    # with an odd number of cards the top one spans the full row, so no card sits alone
+    shown = [r for r in order if any(p["merged"] for p in repos[r])]
+    wide = shown[0] if len(shown) % 2 else None
+    n_rows = max([len(pill_rows(repos[r])[0]) for r in order if r != wide] or [1])
     avatars = {owner: avatar_b64(owner) for owner in {r.split("/")[0] for r in order}}
     for mode, t in g.THEMES.items():
         with open(os.path.join(ASSETS, f"oss-stats-{mode}.svg"), "w") as f:
@@ -256,7 +262,7 @@ def main():
             name, area = PROJECTS.get(repo, (repo.split("/")[1], repos[repo][-1]["title"]))
             slug = repo.replace("/", "-").lower()
             with open(os.path.join(ASSETS, f"oss-{slug}-{mode}.svg"), "w") as f:
-                f.write(project_card(t, name, area, repos[repo], avatars[repo.split("/")[0]], n_rows))
+                f.write(project_card(t, name, area, repos[repo], avatars[repo.split("/")[0]], n_rows, wide=repo == wide))
 
     # header pill "N merged OSS PRs": only rebuild when the number changed
     header_dark = os.path.join(ASSETS, "header-dark.svg")
@@ -268,14 +274,12 @@ def main():
             with open(os.path.join(ASSETS, f"header-{mode}.svg"), "w") as f:
                 f.write(g.header(t, merged))
 
-    # cards only for projects with a merged PR (the stats card still counts PRs in review)
     links = []
-    for repo in order:
+    for repo in shown:
         slug = repo.replace("/", "-").lower()
         name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
         url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
-        if any(p["merged"] for p in repos[repo]):
-            links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "49%")}</a>')
+        links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "100%" if repo == wide else "49%")}</a>')
     block = "\n".join(
         [
             START,
