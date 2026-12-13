@@ -1,6 +1,6 @@
 {
- "merged": 12,
- "in_review": 10,
+ "merged": 13,
+ "in_review": 9,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -83,6 +83,25 @@
    ]
   },
   {
+   "repo": "qdrant/go-client",
+   "name": "Qdrant Go client",
+   "area": "Retry backoff errors \u00b7 nil config handling",
+   "prs": [
+    {
+     "number": 200,
+     "title": "fix: return the error when retry backoff runs past the context deadline",
+     "merged": true,
+     "url": "https://github.com/qdrant/go-client/pull/200"
+    },
+    {
+     "number": 201,
+     "title": "fix: return an error instead of panicking on a nil config in serverless.NewClient",
+     "merged": true,
+     "url": "https://github.com/qdrant/go-client/pull/201"
+    }
+   ]
+  },
+  {
    "repo": "JdeRobot/RoboticsAcademy",
    "name": "JdeRobot Robotics Academy",
    "area": "Exercise cards \u00b7 pause and resume",
@@ -98,25 +117,6 @@
      "title": "Return after resuming so play does not restart the paused app",
      "merged": false,
      "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4165"
-    }
-   ]
-  },
-  {
-   "repo": "qdrant/go-client",
-   "name": "Qdrant Go client",
-   "area": "Retry backoff errors \u00b7 nil config handling",
-   "prs": [
-    {
-     "number": 200,
-     "title": "fix: return the error when retry backoff runs past the context deadline",
-     "merged": true,
-     "url": "https://github.com/qdrant/go-client/pull/200"
-    },
-    {
-     "number": 201,
-     "title": "fix: return an error instead of panicking on a nil config in serverless.NewClient",
-     "merged": false,
-     "url": "https://github.com/qdrant/go-client/pull/201"
     }
    ]
   },

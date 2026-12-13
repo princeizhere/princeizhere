@@ -262,17 +262,14 @@ def main():
             with open(os.path.join(ASSETS, f"header-{mode}.svg"), "w") as f:
                 f.write(g.header(t, merged))
 
-    # cards only for projects with a merged PR; the rest go on one line of links
-    links, pending = [], []
+    # cards only for projects with a merged PR (the stats card still counts PRs in review)
+    links = []
     for repo in order:
         slug = repo.replace("/", "-").lower()
         name = PROJECTS.get(repo, (repo.split("/")[1],))[0]
         url = f"https://github.com/{repo}/pulls?q=is%3Apr+author%3A{USER}"
         if any(p["merged"] for p in repos[repo]):
             links.append(f'  <a href="{url}">{picture("oss-" + slug, name, "49%")}</a>')
-        else:
-            pending.append(f'<a href="{url}">{esc(name)}</a>')
-    review_line = ["", f'<p align="center"><sub>In review: {" · ".join(pending)}</sub></p>'] if pending else []
     block = "\n".join(
         [
             START,
@@ -283,7 +280,6 @@ def main():
             '<p align="center">',
             *links,
             "</p>",
-            *review_line,
             END,
         ]
     )
