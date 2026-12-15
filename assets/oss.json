@@ -1,6 +1,6 @@
 {
  "merged": 14,
- "in_review": 9,
+ "in_review": 10,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -54,6 +54,12 @@
      "title": "fix: Accept string and object entity_df timestamps in the file offline store",
      "merged": false,
      "url": "https://github.com/feast-dev/feast/pull/7344"
+    },
+    {
+     "number": 7378,
+     "title": "fix: Keep the latest row per entity in DynamoDB sync batch writes",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7378"
     }
    ]
   },
@@ -119,10 +125,10 @@
      "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4143"
     },
     {
-     "number": 4165,
-     "title": "Return after resuming so play does not restart the paused app",
+     "number": 4203,
+     "title": "Call the base GUI init in the follow person WebGUI",
      "merged": false,
-     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4165"
+     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4203"
     }
    ]
   },
@@ -238,14 +244,6 @@
    "url": "https://github.com/feast-dev/feast/issues/7343"
   },
   {
-   "repo": "JdeRobot/RoboticsAcademy",
-   "name": "JdeRobot",
-   "number": 4161,
-   "title": "Pressing play after pause restarts the user code instead of resuming it",
-   "fixed": false,
-   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4161"
-  },
-  {
    "repo": "JdeRobot/PerceptionMetrics",
    "name": "PerceptionMetrics",
    "number": 696,
@@ -276,6 +274,14 @@
    "title": "DynamoDB online store drops entities that batch_get_item returns as UnprocessedKeys",
    "fixed": true,
    "url": "https://github.com/feast-dev/feast/issues/7325"
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot",
+   "number": 4161,
+   "title": "Pressing play after pause restarts the user code instead of resuming it",
+   "fixed": true,
+   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4161"
   },
   {
    "repo": "JdeRobot/RoboticsAcademy",
