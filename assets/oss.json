@@ -1,6 +1,6 @@
 {
  "merged": 14,
- "in_review": 10,
+ "in_review": 9,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -114,25 +114,6 @@
    ]
   },
   {
-   "repo": "JdeRobot/RoboticsAcademy",
-   "name": "JdeRobot Robotics Academy",
-   "area": "Exercise cards \u00b7 pause and resume",
-   "prs": [
-    {
-     "number": 4143,
-     "title": "Rename machine_vision teaser so the exercise card shows it",
-     "merged": true,
-     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4143"
-    },
-    {
-     "number": 4203,
-     "title": "Call the base GUI init in the follow person WebGUI",
-     "merged": false,
-     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4203"
-    }
-   ]
-  },
-  {
    "repo": "react/react-native",
    "name": "React Native",
    "area": "VirtualizedList ref callbacks \u00b7 FlatList viewability",
@@ -148,6 +129,19 @@
      "title": "fix(FlatList): don't report visible items as hidden when rows change with numColumns",
      "merged": false,
      "url": "https://github.com/react/react-native/pull/60506"
+    }
+   ]
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot Robotics Academy",
+   "area": "Exercise cards \u00b7 pause and resume",
+   "prs": [
+    {
+     "number": 4143,
+     "title": "Rename machine_vision teaser so the exercise card shows it",
+     "merged": true,
+     "url": "https://github.com/JdeRobot/RoboticsAcademy/pull/4143"
     }
    ]
   },
