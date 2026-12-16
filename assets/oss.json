@@ -224,14 +224,6 @@
   {
    "repo": "feast-dev/feast",
    "name": "Feast",
-   "number": 7350,
-   "title": "Integration tests haven't run on PRs or master since mid-November (pull_request_target blocked, AWS credentials invalid)",
-   "fixed": false,
-   "url": "https://github.com/feast-dev/feast/issues/7350"
-  },
-  {
-   "repo": "feast-dev/feast",
-   "name": "Feast",
    "number": 7343,
    "title": "get_historical_features crashes on the file offline store when entity_df timestamps are strings",
    "fixed": false,
@@ -260,6 +252,14 @@
    "title": "v2 `PGVectorStore`: a numeric metadata filter raises `DataError` for the whole query if one row's value does not parse as the filter value's type",
    "fixed": false,
    "url": "https://github.com/langchain-ai/langchain-postgres/issues/354"
+  },
+  {
+   "repo": "feast-dev/feast",
+   "name": "Feast",
+   "number": 7350,
+   "title": "Integration tests haven't run on PRs or master since mid-November (pull_request_target blocked, AWS credentials invalid)",
+   "fixed": true,
+   "url": "https://github.com/feast-dev/feast/issues/7350"
   },
   {
    "repo": "feast-dev/feast",
