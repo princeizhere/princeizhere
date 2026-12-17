@@ -272,6 +272,14 @@
   {
    "repo": "JdeRobot/RoboticsAcademy",
    "name": "JdeRobot",
+   "number": 4211,
+   "title": "7.0.0: Laser Mapping GUI stops with TypeError when the code imports WebGUI",
+   "fixed": true,
+   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4211"
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot",
    "number": 4161,
    "title": "Pressing play after pause restarts the user code instead of resuming it",
    "fixed": true,
