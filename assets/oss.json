@@ -1,6 +1,6 @@
 {
- "merged": 14,
- "in_review": 9,
+ "merged": 15,
+ "in_review": 8,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -50,16 +50,16 @@
      "url": "https://github.com/feast-dev/feast/pull/7326"
     },
     {
+     "number": 7378,
+     "title": "fix: Keep the latest row per entity in DynamoDB sync batch writes",
+     "merged": true,
+     "url": "https://github.com/feast-dev/feast/pull/7378"
+    },
+    {
      "number": 7344,
      "title": "fix: Accept string and object entity_df timestamps in the file offline store",
      "merged": false,
      "url": "https://github.com/feast-dev/feast/pull/7344"
-    },
-    {
-     "number": 7378,
-     "title": "fix: Keep the latest row per entity in DynamoDB sync batch writes",
-     "merged": false,
-     "url": "https://github.com/feast-dev/feast/pull/7378"
     }
    ]
   },
