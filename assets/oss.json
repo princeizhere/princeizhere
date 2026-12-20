@@ -1,6 +1,6 @@
 {
  "merged": 15,
- "in_review": 8,
+ "in_review": 9,
  "projects": [
   {
    "repo": "feast-dev/feast",
@@ -60,6 +60,12 @@
      "title": "fix: Accept string and object entity_df timestamps in the file offline store",
      "merged": false,
      "url": "https://github.com/feast-dev/feast/pull/7344"
+    },
+    {
+     "number": 7414,
+     "title": "fix: Infer the entity column when field_mapping renames the join key",
+     "merged": false,
+     "url": "https://github.com/feast-dev/feast/pull/7414"
     }
    ]
   },

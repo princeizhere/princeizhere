@@ -6,11 +6,11 @@
 
 <!-- OSS:START -->
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark-78038d6c.svg"><img src="assets/oss-stats-light-77b2403a.svg" alt="15 merged PRs, 8 in review, 9 projects" width="100%"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-stats-dark-2f5450ff.svg"><img src="assets/oss-stats-light-8ce8c264.svg" alt="15 merged PRs, 9 in review, 9 projects" width="100%"></picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-b9e0ca6c.svg"><img src="assets/oss-feast-dev-feast-light-5b401e9b.svg" alt="Feast" width="98.6%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-feast-dev-feast-dark-c16de3b3.svg"><img src="assets/oss-feast-dev-feast-light-76605b76.svg" alt="Feast" width="98.6%"></picture></a>
   <a href="https://github.com/qdrant/go-client/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-qdrant-go-client-dark-17639c89.svg"><img src="assets/oss-qdrant-go-client-light-08d4ddc2.svg" alt="Qdrant" width="49%"></picture></a>
   <a href="https://github.com/redis/go-redis/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-redis-go-redis-dark-38641ab5.svg"><img src="assets/oss-redis-go-redis-light-55d27d63.svg" alt="Redis" width="49%"></picture></a>
   <a href="https://github.com/react/react-native/pulls?q=is%3Apr+author%3Aprinceizhere"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-react-react-native-dark-cae78493.svg"><img src="assets/oss-react-react-native-light-145f7dd3.svg" alt="React Native" width="49%"></picture></a>
@@ -18,15 +18,16 @@
 </p>
 
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-title-dark-ec90d2e8.svg"><img src="assets/oss-review-title-light-555a55c7.svg" alt="In review (8)" width="98.6%"></picture>
-  <a href="https://github.com/JdeRobot/PerceptionMetrics/pull/722"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-0-dark-aa0721c0.svg"><img src="assets/oss-review-0-light-b1b39335.svg" alt="PerceptionMetrics #722: Leave out unmapped classes in detection evaluation instead of counting them as class 0" width="98.6%"></picture></a>
-  <a href="https://github.com/apache/airflow/pull/78673"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-1-dark-3cab80db.svg"><img src="assets/oss-review-1-light-f517de1d.svg" alt="Apache Airflow #78673: Set depends_on_past when a partial() operator has wait_for_downstream" width="98.6%"></picture></a>
-  <a href="https://github.com/jaegertracing/jaeger/pull/10427"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-2-dark-ff0e8216.svg"><img src="assets/oss-review-2-light-4c8a076d.svg" alt="Jaeger #10427: Enable revive var-naming rule" width="98.6%"></picture></a>
-  <a href="https://github.com/feast-dev/feast/pull/7344"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-3-dark-0ae9480f.svg"><img src="assets/oss-review-3-light-1720a141.svg" alt="Feast #7344: Accept string and object entity_df timestamps in the file offline store" width="98.6%"></picture></a>
-  <a href="https://github.com/redis/go-redis/pull/4491"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-4-dark-68e8b162.svg"><img src="assets/oss-review-4-light-b523541c.svg" alt="Redis #4491: Add HGetDel/HGetEX variants that keep nil fields" width="98.6%"></picture></a>
-  <a href="https://github.com/apache/airflow/pull/78072"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-5-dark-0611b068.svg"><img src="assets/oss-review-5-light-a504c7c8.svg" alt="Apache Airflow #78072: Copy executor_config per task when inherited from default_args" width="98.6%"></picture></a>
-  <a href="https://github.com/react/react-native/pull/60506"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-6-dark-ddb5329c.svg"><img src="assets/oss-review-6-light-94161815.svg" alt="React Native #60506: Don't report visible items as hidden when rows change with numColumns" width="98.6%"></picture></a>
-  <a href="https://github.com/react/react/pull/38366"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-7-dark-bc483dd4.svg"><img src="assets/oss-review-7-light-9ec8062a.svg" alt="React #38366: Prevent scheduler work reentrancy" width="98.6%"></picture></a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-title-dark-2ae30380.svg"><img src="assets/oss-review-title-light-6329e60a.svg" alt="In review (9)" width="98.6%"></picture>
+  <a href="https://github.com/feast-dev/feast/pull/7414"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-0-dark-125704e7.svg"><img src="assets/oss-review-0-light-adbda191.svg" alt="Feast #7414: Infer the entity column when field_mapping renames the join key" width="98.6%"></picture></a>
+  <a href="https://github.com/JdeRobot/PerceptionMetrics/pull/722"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-1-dark-aa0721c0.svg"><img src="assets/oss-review-1-light-b1b39335.svg" alt="PerceptionMetrics #722: Leave out unmapped classes in detection evaluation instead of counting them as class 0" width="98.6%"></picture></a>
+  <a href="https://github.com/apache/airflow/pull/78673"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-2-dark-3cab80db.svg"><img src="assets/oss-review-2-light-f517de1d.svg" alt="Apache Airflow #78673: Set depends_on_past when a partial() operator has wait_for_downstream" width="98.6%"></picture></a>
+  <a href="https://github.com/jaegertracing/jaeger/pull/10427"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-3-dark-ff0e8216.svg"><img src="assets/oss-review-3-light-4c8a076d.svg" alt="Jaeger #10427: Enable revive var-naming rule" width="98.6%"></picture></a>
+  <a href="https://github.com/feast-dev/feast/pull/7344"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-4-dark-0ae9480f.svg"><img src="assets/oss-review-4-light-1720a141.svg" alt="Feast #7344: Accept string and object entity_df timestamps in the file offline store" width="98.6%"></picture></a>
+  <a href="https://github.com/redis/go-redis/pull/4491"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-5-dark-68e8b162.svg"><img src="assets/oss-review-5-light-b523541c.svg" alt="Redis #4491: Add HGetDel/HGetEX variants that keep nil fields" width="98.6%"></picture></a>
+  <a href="https://github.com/apache/airflow/pull/78072"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-6-dark-0611b068.svg"><img src="assets/oss-review-6-light-a504c7c8.svg" alt="Apache Airflow #78072: Copy executor_config per task when inherited from default_args" width="98.6%"></picture></a>
+  <a href="https://github.com/react/react-native/pull/60506"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-7-dark-ddb5329c.svg"><img src="assets/oss-review-7-light-94161815.svg" alt="React Native #60506: Don't report visible items as hidden when rows change with numColumns" width="98.6%"></picture></a>
+  <a href="https://github.com/react/react/pull/38366"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/oss-review-8-dark-bc483dd4.svg"><img src="assets/oss-review-8-light-9ec8062a.svg" alt="React #38366: Prevent scheduler work reentrancy" width="98.6%"></picture></a>
 </p>
 
 <p align="center">
