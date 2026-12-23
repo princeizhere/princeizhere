@@ -160,6 +160,11 @@ def header(t, merged):
 
 
 CARDS = {
+    "ragleak": dict(
+        title="ragleak", tag="PyPI + Marketplace",
+        lines=["Tests RAG apps for documents shown to the", "wrong user: 10 checks, look-alike test data,", "canary codes. pytest helper and GitHub Action."],
+        tech=["Python", "LangChain", "LlamaIndex", "Qdrant"],
+    ),
     "openenv": dict(
         title="Email Triage Eval Env", tag="Hackathon finalist",
         lines=["Stateful benchmark for LLM agents: SLA deadlines,", "prompt-injection traps, Brier-score calibration,", "multi-seed evaluation."],
