@@ -236,14 +236,6 @@
    "url": "https://github.com/feast-dev/feast/issues/7343"
   },
   {
-   "repo": "JdeRobot/RoboticsAcademy",
-   "name": "JdeRobot",
-   "number": 4217,
-   "title": "7.0.0: C++ code does not compile in Image Classification, Object Detection and End to End Visual Control",
-   "fixed": false,
-   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4217"
-  },
-  {
    "repo": "JdeRobot/PerceptionMetrics",
    "name": "PerceptionMetrics",
    "number": 696,
@@ -282,6 +274,14 @@
    "title": "DynamoDB online store drops entities that batch_get_item returns as UnprocessedKeys",
    "fixed": true,
    "url": "https://github.com/feast-dev/feast/issues/7325"
+  },
+  {
+   "repo": "JdeRobot/RoboticsAcademy",
+   "name": "JdeRobot",
+   "number": 4217,
+   "title": "7.0.0: C++ code does not compile in Image Classification, Object Detection and End to End Visual Control",
+   "fixed": true,
+   "url": "https://github.com/JdeRobot/RoboticsAcademy/issues/4217"
   },
   {
    "repo": "JdeRobot/RoboticsAcademy",
